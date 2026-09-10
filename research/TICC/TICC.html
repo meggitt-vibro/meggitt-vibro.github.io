@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-09-09">
+<meta name="keywords" content="Interface completeness, Generlized transmissibilities, Interface dynamics">
+
+<title>An output-only interface completeness metric based on generalized transmissibility – Joshua Meggitt</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../research/GRVP/Main.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-4621e6c092758692ba23953146af9eda.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Joshua Meggitt</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../introductions/summary.html"> 
+<span class="menu-text">A quick introduction to:</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../book/book.html"> 
+<span class="menu-text">Book</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../tutorials/summary.html"> 
+<span class="menu-text">Tutorials</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../research/summary.html" aria-current="page"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../research/TICC/TICC.html">An output-only interface completeness metric based on generalized transmissibility</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../research/summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><strong>Summary of research</strong></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../research/frf_tmm_substruct/frf_tmm_substruct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A mixed admittance/transfer matrix substructuring approach</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../research/GRVP/Main.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Improved force identification using a global-residual interface representation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../research/TICC/TICC.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">An output-only interface completeness metric based on generalized transmissibility</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-intro" id="toc-sec-intro" class="nav-link active" data-scroll-target="#sec-intro"><span class="header-section-number">1</span> Introduction</a></li>
+  <li><a href="#sec-interfaceCompleteness" id="toc-sec-interfaceCompleteness" class="nav-link" data-scroll-target="#sec-interfaceCompleteness"><span class="header-section-number">2</span> Interface completeness</a>
+  <ul class="collapse">
+  <li><a href="#frf-based-completeness-icc" id="toc-frf-based-completeness-icc" class="nav-link" data-scroll-target="#frf-based-completeness-icc"><span class="header-section-number">2.1</span> FRF-based completeness (ICC)</a></li>
+  <li><a href="#gt-based-completeness-ticc" id="toc-gt-based-completeness-ticc" class="nav-link" data-scroll-target="#gt-based-completeness-ticc"><span class="header-section-number">2.2</span> GT-based completeness (TICC)</a></li>
+  </ul></li>
+  <li><a href="#sec-numericalSim" id="toc-sec-numericalSim" class="nav-link" data-scroll-target="#sec-numericalSim"><span class="header-section-number">3</span> Numerical example - continuous plate-plate system</a></li>
+  <li><a href="#sec-experimental" id="toc-sec-experimental" class="nav-link" data-scroll-target="#sec-experimental"><span class="header-section-number">4</span> Experimental example - coupled beam-plate system</a></li>
+  <li><a href="#sec-conclusions" id="toc-sec-conclusions" class="nav-link" data-scroll-target="#sec-conclusions"><span class="header-section-number">5</span> Conclusions</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">An output-only interface completeness metric based on generalized transmissibility</h1>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Authors</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">JWR Meggitt </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Acoustics Research Centre, The University of Salford, UK
+          </p>
+      </div>
+    <div class="quarto-title-meta-contents">
+    <p class="author">R McGee </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Acoustics Research Centre, The University of Salford, UK
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">September 9, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>Interface completeness is a key requirement for the successful representation of interface dynamics, as required by in-situ blocked force characterization and structural decoupling. To quantify interface completeness an FRF-based metric termed the ICC has been proposed and shown to correlate well with blocked force validations. The main limitation of the ICC is the need to complete an expensive FRF measurement campaign before being able to compute it; in particular the full interface FRF matrix is required. If the chosen representation is then insufficient, additional DoFs must be added and the ICC test repeated. Ideally, one would obtain a metric for the completeness of an interface using only operational measurements, reducing both time and uncertainty. In the present paper we investigate the use of generalized transmissibilities (GTs) to formulate a completeness metric using output-only measurements. By using the constraints present within the definition of GT, we are able to mathematically constrain an interface using only operational response. If complete, the GTs that traverse the interface should be zero. We use this fact to establish a Transmissibility-based ICC (TICC). Through numerical and experimental examples we show that the TICC correlates well with the standard ICC whilst providing a simpler and more robust experimental identification.</p>
+  </div>
+</div>
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Interface completeness, Generlized transmissibilities, Interface dynamics</p>
+  </div>
+</div>
+
+</header>
+
+
+<section id="sec-intro" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
+<p>In component-based modelling and virtual prototyping, it is often said that <em>everything goes right or wrong at the interface</em> <span><span class="citation" data-cites="meggitt2025experimental"><a href="#ref-meggitt2025experimental" role="doc-biblioref">[1]</a></span></span>. It is at the interface where we represent the active and passive dynamics of a component, and where we enforce continuity and equilibrium between coupled components. Key to the success of any characterisation method or assembly process is the <em>complete</em> representation of the interface dynamics; all significant DoFs at the interface must be captured by the chosen representation.</p>
+<p>To minimize uncertainty and improve confidence in our modelling efforts, it is therefore beneficial to quantify, in some way, the completeness of an interface representation. Poor measures of completeness can be used to guide further refinement of the interface representation or identify frequency ranges that are more susceptible to errors. To this end, the <em>Interface Completeness Crtierion (ICC)</em> was proposed in <span><span class="citation" data-cites="meggitt2020completeness"><a href="#ref-meggitt2020completeness" role="doc-biblioref">[2]</a></span></span>. The ICC has since been used in a number of studies to quantify interface completeness, and is available in commercial software for this purpose <span><span class="citation" data-cites="HEADacoustics"><a href="#ref-HEADacoustics" role="doc-biblioref">[3]</a></span></span>.</p>
+<p>The ICC is based on the observation that if the interface representation is complete, then a transfer admittance that traverses the interface can be decomposed exactly into the product of three sub-matrices that together form a transmission path across the interface. The ICC quantifies the degree to which this decomposition holds, with a value of 1 indicating a complete interface, and <span class="math inline">\(&lt;&lt;1\)</span> an incomplete interface. Whilst the ICC has shown good correlation with blocked force validations, it suffers from two notable limitations. First, it is necessary to perform a full set of interface FRF measurements to compute the ICC; this can be time consuming and prone to experimental error. Second, the ICC is based entirely on passive FRF measurements and so does not take into account which interface DoFs are significant whilst the assembly is active (for example in a blocked force characterisation). In the present paper, we propose an alternative completeness metric that avoids these limitations.</p>
+<p>Based on the notion of generalised transmissibilities (GTs) <span><span class="citation" data-cites="maia12011whys"><a href="#ref-maia12011whys" role="doc-biblioref">[4]</a></span></span>, we propose the Transmissibility-based ICC (TICC). Fundamentally, is based on the blocking constraints present within the GT definition and yields an output similar to the conventional ICC; a value of 1 indicating a complete interface and a value <span class="math inline">\(&lt;&lt;1\)</span> an incomplete one. Importantly, the TICC avoids the need to measure any interface FRFs and can be computed using conventional FRFs, output-only response measurements, or a combination thereof.</p>
+<p>In this paper we present the mathematical formulation of the TICC, and illustrate its use through numerical and experimental examples. We compare the TICC against the conventional ICC and show that they are in good agreement. The results suggest that the TICC can be used as a more robust alternative to the ICC for quantifying interface completeness.</p>
+<p>Having outlined the context of this paper, its remainder will be structured as follows. In <a href="#sec-interfaceCompleteness" class="quarto-xref">Section&nbsp;2</a> we introduce the notion of interface completeness, before presenting the established ICC, and the newly proposed TICC metric. In <a href="#sec-numericalSim" class="quarto-xref">Section&nbsp;3</a> we present a numerical example to illustrate the TICC, followed by an experimental example in <a href="#sec-experimental" class="quarto-xref">Section&nbsp;4</a>. Finally, in <a href="#sec-conclusions" class="quarto-xref">Section&nbsp;5</a> we draw some concluding remarks and outline some further studies.</p>
+</section>
+<section id="sec-interfaceCompleteness" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Interface completeness</h1>
+<p>We introduce the notion of completeness by way of the in-situ blocked force method <span><span class="citation" data-cites="moorhouse2009situ"><a href="#ref-moorhouse2009situ" role="doc-biblioref">[5]</a></span></span>, though the concept is more general and applies to any method that requires an experimental representation of interface dynamics, e.g.&nbsp;structural coupling/decoupling.</p>
+<p>The in-situ blocked force relation states that the operational response of an assembly at some receiver-side location <span class="math inline">\(r\)</span> due to the internal operating forces of a source subsystem can be reconstructed by applying the (negative) blocked forces of the source subsystem at the coupled interface <span class="math inline">\(c\)</span> with the receiver subsystem (we omit the negative sign here as practically it makes no difference), <span id="eq-blockedforcec"><span class="math display">\[
+  \mathbf{v}_{r} = \mathbf{Y}_{Crc}\bar{\mathbf{f}}_c
+\tag{1}\]</span></span> This relation is used inversely to estimate the blocked forces of the source subsystem from operational response measurements, typically made at (or close to) the interface (<span class="math inline">\(r\rightarrow c\)</span>), <span id="eq-blockedforcec2"><span class="math display">\[
+  \bar{\mathbf{f}}_c = \mathbf{Y}_{Ccc}^{-1}\mathbf{v}_{c}
+\tag{2}\]</span></span></p>
+<p>In practice, only a subset of all possible interface DoFs are measured and used to estimate the blocked forces. We denote the measured interface DoFs as <span class="math inline">\(c_i\)</span> and the unmeasured interface DoFs as <span class="math inline">\(c_j\)</span>. The blocked force relation can then be partitioned as, <span id="eq-blockedforcecicj"><span class="math display">\[
+  \mathbf{v}_{c_i} = \mathbf{Y}_{Cc_ic}\bar{\mathbf{f}}_c = \overbrace{\mathbf{Y}_{Cc_ic_i}\bar{\mathbf{f}}_{c_i}}^{\mathrm{Known \, DoFs}} + \overbrace{\mathbf{Y}_{Cc_ic_j}\bar{\mathbf{f}}_{c_j}}^{\mathrm{ Unknown \, DoFs}}
+\tag{3}\]</span></span> Pre-multiplying <a href="#eq-blockedforcecicj" class="quarto-xref">Equation&nbsp;3</a> by the inverse of <span class="math inline">\(\mathbf{Y}_{Cc_ic_i}\)</span> allows us to estimate the blocked force <span class="math inline">\(\bar{\mathbf{f}}_{c_i}\)</span>, <span id="eq-blockedforceBias"><span class="math display">\[
+\mathbf{Y}_{Cc_ic_i}^+\mathbf{v}_b =  \underbrace{\bar{\mathbf{f}}_{c_i} + \overbrace{\mathbf{Y}_{Cc_ic_i}^+\mathbf{Y}_{Cc_ic_j}\bar{\mathbf{f}}_{c_j}}^{\mathrm{Bias \, error}}}_{\mathbf{\tilde{\bar{f}}}_{c_i}}
+\tag{4}\]</span></span> However, we see that by neglecting the <span class="math inline">\(c_j\)</span> DoFs, we have introduced an error onto the blocked force, resulting in the biased estimate <span class="math inline">\(\mathbf{\tilde{\bar{f}}}_{c_i}\)</span>.</p>
+<p>The dynamics contained within the bias error are those of the initial assembly <span class="math inline">\(C\)</span>, meaning the estimated blocked force is no longer an intrinsic property of the source subsystem <span class="math inline">\(S\)</span>. Depending on the relative importance of the omitted DoFs <span class="math inline">\(c_j\)</span>, the bias error may be negligible (if the interface is sufficiently complete) or quite significant (if it is incomplete). In either case, this bias error will propagate through any future calculations involving the blocked force, and thus limit our predictive accuracy.</p>
+<section id="frf-based-completeness-icc" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="frf-based-completeness-icc"><span class="header-section-number">2.1</span> FRF-based completeness (ICC)</h2>
+<p>To minimize the bias error in <a href="#eq-blockedforceBias" class="quarto-xref">Equation&nbsp;4</a>, we need to ensure that the chosen interface representation is sufficiently complete, i.e.&nbsp;that <span class="math inline">\(c_i\)</span> contains all the DoFs that are important to describe the interface dynamics.</p>
+<div id="fig-SR" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-SR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Diagrams/SR.png" class="img-fluid figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-SR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Coupled <span class="math inline">\(SR\)</span> assembly with internal source DoFs <span class="math inline">\(i\)</span>, remote source DoFs <span class="math inline">\(a\)</span>, interface DoFs <span class="math inline">\(c\)</span>, and remote receiver DoFs <span class="math inline">\(b\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>In <span><span class="citation" data-cites="meggitt2020completeness"><a href="#ref-meggitt2020completeness" role="doc-biblioref">[2]</a></span></span> the <em>Interface Completeness Criterion</em> (ICC) was proposed for this purpose. The ICC is based on the observation that if the interface representation is complete, then the transfer admittance between remote source DoFs <span class="math inline">\(a\)</span> and remote receiver DoFs <span class="math inline">\(b\)</span> should be fully captured by transmission paths that traverse the interface DoFs <span class="math inline">\(c\)</span>, and can be reconstructed <em>exactly</em> through <span><span class="citation" data-cites="wienen2021generalised"><a href="#ref-wienen2021generalised" role="doc-biblioref">[6]</a></span></span> , <span id="eq-reconFRF"><span class="math display">\[
+\mathbf{Y}_{Cba} = \mathbf{Y}_{Cbc}\mathbf{Y}_{Ccc}^{-1}\mathbf{Y}_{Cca}
+\tag{5}\]</span></span></p>
+<p>In practice, the complete set of interface DoFs <span class="math inline">\(c\)</span> is not available, and so we can only form an approximate reconstruction using the measured interface DoFs <span class="math inline">\(c_i\)</span>, <span id="eq-reconFRF2"><span class="math display">\[
+\mathbf{Y}_{Cba} \stackrel{?}{\approx} \mathbf{Y}_{Cba}^{(c_i)} = \mathbf{Y}_{Cbc_i}\mathbf{Y}_{Cc_ic_i}^{-1}\mathbf{Y}_{Cc_ia}
+\tag{6}\]</span></span> <a href="#eq-reconFRF2" class="quarto-xref">Equation&nbsp;6</a> can be interpreted as an onboard validation for an artificial blocked force; the FRF product <span class="math inline">\(\mathbf{Y}_{Ccc}^{-1}\mathbf{Y}_{Cca}\)</span> yields a blocked force for each of the normalised responses in the columns of <span class="math inline">\(\mathbf{Y}_{Cca}\)</span>. Pre-multiplication by <span class="math inline">\(\mathbf{Y}_{Cbc}\)</span> then uses these blocked forces to reconstruct the response at <span class="math inline">\(b\)</span>. The FRF <span class="math inline">\(\mathbf{Y}_{Cba}\)</span> describes the directly response measured at <span class="math inline">\(b\)</span> due to the same set of artificial forces at <span class="math inline">\(a\)</span>.</p>
+<p>The ICC quantifies the degree to which this approximation holds, with a value of 1 indicating exact reconstruction (i.e.&nbsp;a complete interface) and a value <span class="math inline">\(&lt;&lt;1\)</span> indicating poor reconstruction (i.e.&nbsp;an incomplete interface). The ICC is most commonly defined as, <span class="math display">\[
+\mathrm{ICC} = \mbox{Corr}\left(\vec{\mathbf{Y}}_{Cba},  \vec{\mathbf{Y}}_{Cba}^{(c_i)} \right)
+\]</span> where <span class="math inline">\(\vec{\square}\)</span> denotes matrix vectorisation and <span class="math inline">\(\mbox{Corr}(\square,\square)\)</span> is a correlation-based measure of similarity (like the MAC <span><span class="citation" data-cites="allemang2003modal"><a href="#ref-allemang2003modal" role="doc-biblioref">[7]</a></span></span>) between the two vector arguments. Other definitions of the ICC are possible, for example in <span><span class="citation" data-cites="haeussler2020component"><a href="#ref-haeussler2020component" role="doc-biblioref">[8]</a></span></span> a coherence-style comparision is made between <span class="math inline">\(\mathbf{Y}_{Cba}\)</span> and <span class="math inline">\(\mathbf{Y}_{Cba}^{(c_i)}\)</span>, and in <span><span class="citation" data-cites="wegerhoff2020bridging"><a href="#ref-wegerhoff2020bridging" role="doc-biblioref">[9]</a></span></span> a combined correlation/coherence-based metric is used (termed ICC+).</p>
+<p>Experimentally, the ICC is straightforward to compute however, it does require the measurement (and subsequent inversion) of the interface FRF matrix <span class="math inline">\(\mathbf{Y}_{Ccc}\)</span>. This is often a time consuming measurement and an error prone step which we would generally prefer to avoid if possible.</p>
+</section>
+<section id="gt-based-completeness-ticc" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="gt-based-completeness-ticc"><span class="header-section-number">2.2</span> GT-based completeness (TICC)</h2>
+<p>To avoid the measurement effort associated with the ICC described above, we look to use generalised transmissibilities (GTs) to formulate an alternative completeness metric. The advantage of GTs is that they can be estimated using only output (response) measurements, without the need to apply any known forces.</p>
+<p>The general definition of a (response-based) GT matrix <span class="math inline">\(\mathbf{T}_{ba}\)</span> between two sets of DoFs, <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, is given by, <span class="math display">\[
+\left(\begin{array}{c}
+v_{b_1} \\ v_{b_2} \\ \vdots \\ v_{b_m}
+\end{array}\right) = \overbrace{\left[\begin{array}{c c c c}
+    T_{b_1a_1} &amp; T_{b_1a_2} &amp; \cdots &amp; T_{b_1a_n} \\
+    T_{b_2a_1} &amp; T_{b_2a_2} &amp; \cdots &amp; T_{b_2a_n} \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    T_{b_ma_1} &amp; T_{b_ma_2} &amp; \cdots &amp; T_{b_ma_n}
+\end{array}\right]}^{\mathbf{T}_{ba}} \left(\begin{array}{c}
+v_{a_1} \\ v_{a_2} \\ \vdots \\ v_{a_n}
+\end{array}\right) \quad \quad T_{b_ia_j} = \frac{v_{b_i}}{v_{a_j}}\Bigg|_{v_{a_k}=0\, \forall \, k\neq j}
+\]</span> An important observation is that the element-wise definition of the GT elements <span class="math inline">\(T_{b_ia_j}\)</span> involves rigidly constraining all DoFs <span class="math inline">\(k\neq j\)</span> in set <span class="math inline">\(a\)</span> to be zero.</p>
+<p>The idea behind the TICC is to use this rigid constraint to block transmission across the interface. To achieve this, we consider the GT between a set of remote receiver DoFs <span class="math inline">\(b\)</span> and the <em>combined</em> set of remote source (<span class="math inline">\(a\)</span>) and interface (<span class="math inline">\(c\)</span>) DoFs, <span class="math display">\[
+\mathbf{v}_b = \left[\begin{array}{cc} \mathbf{T}_{bc} &amp; \mathbf{T}_{ba} \end{array} \right] \left(\begin{array}{c}\mathbf{v}_c \\ \mathbf{v}_a\end{array}\right)
+\]</span> Considering the sub-GT matrix <span class="math inline">\(\mathbf{T}_{ba}\)</span> (whose element-wise definition includes a constraint over the interface DoFs <span class="math inline">\(c\)</span>), <span class="math display">\[
+\mathbf{v}_b = \mathbf{T}_{ba} \Big|_{\mathbf{v}_c = 0} \mathbf{v}_a = \mathbf{0} \, \mathrm{(if \, complete)}
+\]</span> we reason that if the interface representation is complete, then constraining the interface DoFs <span class="math inline">\(c\)</span> to zero should block all transmission paths between the remote source DoFs <span class="math inline">\(a\)</span> and remote receiver DoFs <span class="math inline">\(b\)</span>, resulting in <span class="math inline">\(\mathbf{T}_{ba} = \mathbf{0}\)</span>. If the interface representation is incomplete, some transmission paths will remain unblocked, resulting in <span class="math inline">\(\mathbf{T}_{ba} \neq \mathbf{0}\)</span>. The TICC is based on an assessment of <span class="math inline">\(\mathbf{T}_{ba} \stackrel{?}{=}  \mathbf{0}\)</span>.</p>
+<p>For a more detailed proof that <span class="math inline">\(\mathbf{T}_{ba} = \mathbf{0}\)</span> for a complete interface, we consider the equation of motions for the <span class="math inline">\(SR\)</span> assembly depicted in <a href="#fig-SR" class="quarto-xref">Figure&nbsp;1</a>, <span id="eq-proof1"><span class="math display">\[
+    \left(\begin{array}{c}
+    \mathbf{f}_i \\ \mathbf{0} \\ \mathbf{0}
+    \end{array}\right) =
+    \left[\begin{array}{c c c}
+    \mathbf{Z}_{ii} &amp; \mathbf{Z}_{ix} &amp; \mathbf{0}  \\ \mathbf{Z}_{xi} &amp; \mathbf{Z}_{xx} &amp; \mathbf{Z}_{xb}  \\
+    \mathbf{0} &amp; \mathbf{Z}_{bx} &amp; \mathbf{Z}_{bb}  \\
+    \end{array}\right]\left(\begin{array}{c}
+    \mathbf{v}_i \\ \mathbf{v}_x \\ \mathbf{v}_b
+    \end{array}\right)
+\tag{7}\]</span></span> where we have grouped together the remote source and interface DoFs such that <span class="math inline">\(x = \{a \,, c\}\)</span>. Writing out the last line of <a href="#eq-proof1" class="quarto-xref">Equation&nbsp;7</a>, <span class="math display">\[
+    \mathbf{0} = \mathbf{Z}_{bx} \mathbf{v}_x + \mathbf{Z}_{bb}\mathbf{v}_b
+\]</span> we rearrange to obtain the relation, <span class="math display">\[
+    \mathbf{v}_b = \mathbf{Z}_{bb}^{-1}\mathbf{Z}_{bx} \mathbf{v}_x = \mathbf{T}_{bx} \mathbf{v}_x
+\]</span> where <span class="math inline">\(\mathbf{T}_{bx}\)</span> is the transmissibility between the combined <span class="math inline">\(x = \{a \,, c\}\)</span> DoFs and the remote receiver DoFs <span class="math inline">\(b\)</span>, due to the internal operating force <span class="math inline">\(\mathbf{f}_i\)</span>. If we now separate the <span class="math inline">\(a\)</span> and <span class="math inline">\(c\)</span> DoFs, <span class="math display">\[
+\begin{aligned}
+    \mathbf{v}_b &amp;= \mathbf{Z}_{bb}^{-1} \left[\begin{array}{cc} {\color{red}\mathbf{Z}_{ba}} &amp; \mathbf{Z}_{bc} \end{array}\right]\left(\begin{array}{c} \mathbf{v}_{a} \\ \mathbf{v}_{c} \end{array}\right)\\
+    &amp;= \left[\begin{array}{cc} {\color{red}\mathbf{T}_{ba/x}} &amp; \mathbf{T}_{bc/x} \end{array}\right] \left(\begin{array}{c} \mathbf{v}_{a} \\ \mathbf{v}_{c} \end{array}\right)
+\end{aligned}
+\]</span> we obtain two sub-GT matrices, <span class="math inline">\(\mathbf{T}_{ba/x}\)</span> and <span class="math inline">\(\mathbf{T}_{bc/x}\)</span>, where the subscript <span class="math inline">\(/x\)</span> reminds us that the transmissibility as been defined in terms of the combined DoF set <span class="math inline">\(x\)</span>.</p>
+<p>Noting that for a complete interface representation, the transfer impedance <span class="math inline">\(\mathbf{Z}_{ba}=\mathbf{0}\)</span>, we see that <span class="math inline">\(\mathbf{T}_{ba/x}=\mathbf{0}\)</span> also, i.e.&nbsp;the interface has been completely blocked by the constraints imposed at <span class="math inline">\(c\)</span>. If some DoFs are omitted from the interface representation, some transmission paths will remain unblocked, and so <span class="math inline">\(\mathbf{T}_{ba}\neq\mathbf{0}\)</span>.</p>
+<p>To determine the sub-GT matrix <span class="math inline">\(\mathbf{T}_{ba}\)</span> from output-only measurements, we consider the operational response of the assembly in <span class="math inline">\(N_s\)</span> independent states (e.g.&nbsp;operating speeds, load cases, etc.), resulting in the response matrices <span class="math inline">\(\mathbf{V}_a \in\mathbb{C}^{N_a\times N_s}\)</span>, <span class="math inline">\(\mathbf{V}_c\in\mathbb{C}^{N_c\times N_s}\)</span> and <span class="math inline">\(\mathbf{V}_b\in\mathbb{C}^{N_b\times N_s}\)</span>, with each column representing an independent operational state. The GT relation can then be written in matrix form and solved using the matrix pseudo-inverse as, <span class="math display">\[
+    \mathbf{V}_b = \left[\begin{array}{cc} \mathbf{T}_{ba} &amp; \mathbf{T}_{bc} \end{array} \right] \left[\begin{array}{c}\mathbf{V}_a \\ \mathbf{V}_c\end{array} \right] \quad \rightarrow \quad \left[\begin{array}{cc} \mathbf{T}_{ba} &amp; \mathbf{T}_{bc} \end{array} \right] = \mathbf{V}_b \left[\begin{array}{c}\mathbf{V}_a \\ \mathbf{V}_c\end{array} \right]^+
+\]</span> from which we can extract the sub-GT matrix <span class="math inline">\(\mathbf{T}_{ba}\)</span>.</p>
+<p>Note that the columns of <span class="math inline">\(\mathbf{V}_a\)</span>, <span class="math inline">\(\mathbf{V}_b\)</span> and <span class="math inline">\(\mathbf{V}_c\)</span> need not be strictly operational responses; they could also be responses normalised to a known input force excitation, i.e.&nbsp;FRF measurements. Considering the normalised responses at <span class="math inline">\(b\)</span>, <span class="math inline">\(a\)</span> and <span class="math inline">\(c\)</span> due to a set of known forces at <span class="math inline">\(i\)</span>, we can write the GT as, <span class="math display">\[
+    \left[\begin{array}{cc} \mathbf{T}_{ba} &amp; \mathbf{T}_{bc} \end{array} \right] = \mathbf{Y}_{bi} \left[\begin{array}{c}\mathbf{Y}_{ai} \\ \mathbf{Y}_{ci}\end{array} \right]^+
+\]</span> In general, we can combine operational response measurements and FRFs compute a more robust GT.</p>
+<p>Finally, to quantify the degree of completeness we need to determine the degree to which <span class="math inline">\(\mathbf{T}_{ba}\)</span> deviates from zero. This can be done in a variety of ways. Here we define the TICC as, <span id="eq-TICC"><span class="math display">\[
+    \mathrm{TICC} = 1 - \frac{2||\mathbf{T}_{ba/x}||_F^2}{||\mathbf{T}_{ba/x}||_F^2 + ||\mathbf{T}_{ba}||_F^2}
+\tag{8}\]</span></span> where <span class="math inline">\(||\cdot||_F\)</span> is the Frobenius norm, <span class="math inline">\(\mathbf{T}_{ba/x}\)</span> is the sub-GT obtained when including the interface DoFs <span class="math inline">\(c\)</span> (thus constraining them), and <span class="math inline">\(\mathbf{T}_{ba}\)</span> is the GT matrix obtained when excluding the interface DoFs (the interface is unconstrained).</p>
+<p>Inspecting <a href="#eq-TICC" class="quarto-xref">Equation&nbsp;8</a>, we see that a complete interface representation results in <span class="math inline">\(\mathbf{T}_{ba/x}=\mathbf{0}\)</span>, and so the TICC is 1. Regarding the lower bound, omitting the factor of 2 would provide a TICC bounded between 0 and 1, like the ICC. However, the factor of 2 is included to add some physically; if the interface is completely unconstrained, <span class="math inline">\(\mathbf{T}_{ba/x}=\mathbf{T}_{ba}\)</span>, resulting in a TICC of 0. Values less than zero indicate an amplification of transmission due to the constraints at <span class="math inline">\(c\)</span>.</p>
+<p>Like the ICC, the TICC is bounded between 0 and 1, with a value of 1 indicating a complete interface representation. We believe the advantages of the TICC are three fold: 1) it can in principle be computed using output-only response measurements without the need to measured any FRFs; 2) it can alternatively be computed using FRFs only, whilst avoiding the need to excite the interface; and 3) it enables FRFs and operational responses to be used in combination to provide a more robust estimate of interface completeness.</p>
+</section>
+</section>
+<section id="sec-numericalSim" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Numerical example - continuous plate-plate system</h1>
+<p>In this section we present a numerical example to illustrate the proposed TICC. We consider a continuous simply-supported plate, similar to that used in <span><span class="citation" data-cites="meggitt2020completeness"><a href="#ref-meggitt2020completeness" role="doc-biblioref">[2]</a></span></span>, for which we compare the TICC against the FRF-based ICC for different levels of interface discretisation.</p>
+<p>The continuous plate is divided into ‘source’ and ‘receiver’ subsystems by an <em>imaginary</em> interface, as illustrated in <a href="#fig-numsimdiag" class="quarto-xref">Figure&nbsp;2</a>. On the source side we define a set of remote observation DoFs <span class="math inline">\(a\)</span> (red circles) and a set of internal excitation DoFs <span class="math inline">\(i\)</span> (green triangles). On the receiver side we define a set of remote observation points <span class="math inline">\(b\)</span> (blue crosses). Along the interface (dashed line) we define a set of point-like interface DoFs <span class="math inline">\(c\)</span>, which we vary in number to represent different levels of interface completeness.</p>
+<p>The plate dimensions and material properties are: length <span class="math inline">\(L=1\)</span> m, width <span class="math inline">\(W=0.8\)</span> m, thickness <span class="math inline">\(H=0.005\)</span> m, Young’s modulus <span class="math inline">\(E = 200\)</span> GPa, density <span class="math inline">\(\rho = 7000\)</span> and loss factor <span class="math inline">\(\nu=0.05\)</span>. We compute its FRFs using a modal summation approach including the out-of-plane <span class="math inline">\(z\)</span> and <span class="math inline">\(x/y\)</span> rotational DoFs. The number of interface points <span class="math inline">\(c\)</span> is varied between 1 and 15 (i.e.&nbsp;3 and 45 DoFs) to represent different levels of interface completeness.</p>
+<div id="95f411aa" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Some functions to compute plate FRFs and ICC.</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Rectangle</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> MAC(a,b):</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">    Compute MAC similatiry criterion between complex vectors a and b</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">    Parameters</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">    ----------</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">    a : np.array, 1 or 2D (2nd dimension should be frequency)</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">        Complex vector.</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">    b : np.array, 1 or 2D (2nd dimension should be frequency)</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">        Complex vector.</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">    -------</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">    MAC_out : np.array, 1D</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">        MAC similartity (0&lt;MAC&lt;1).</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(a.shape) <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        MAC_out <span class="op">=</span> np.<span class="bu">abs</span>(np.inner(a,np.conj(b)))<span class="op">**</span><span class="dv">2</span><span class="op">/</span>(np.<span class="bu">abs</span>(np.inner(a,np.conj(a)))<span class="op">*</span>np.<span class="bu">abs</span>(np.inner(b,np.conj(b))))</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> <span class="bu">len</span>(a.shape) <span class="op">==</span> <span class="dv">2</span>:</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        MAC_out <span class="op">=</span> np.zeros(a.shape[<span class="dv">1</span>],dtype <span class="op">=</span> <span class="bu">float</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> fi <span class="kw">in</span> <span class="bu">range</span>(a.shape[<span class="dv">1</span>]):</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>            MAC_out[fi] <span class="op">=</span> np.<span class="bu">abs</span>(np.inner(a[:,fi],np.conj(b[:,fi])))<span class="op">**</span><span class="dv">2</span><span class="op">/</span>(np.<span class="bu">abs</span>(np.inner(a[:,fi],np.conj(a[:,fi])))<span class="op">*</span>np.<span class="bu">abs</span>(np.inner(b[:,fi],np.conj(b[:,fi]))))</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> MAC_out</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simpSupPlateMS(dim, matProp, pos, freq, numM<span class="op">=</span><span class="dv">30</span>):</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="co">    simpSupPlateMS models a simply supported plate using modal summation with</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="co">    sin-sin basis functions</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="co">    Parameters</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="co">    ----------</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="co">    dim : 3x1 numpy array</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="co">        Dimensions of plate: length x, length y, thickness - [lx, ly, h].</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="co">    matProp : 3x1 numpy array</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="co">        Material properties: density, Young's modulus, loss factor - [rho, E,</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="co">        nu].</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="co">    pos : Nx2 numpy array</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="co">        Simulation coordinates - [[x1, x2, ..., xN], [y1, y2, ..., yN]].</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="co">    freq : Mx1 numpy array</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="co">        Frequency vector - [f1, f2, ... fM].</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="co">    nM : Int, optional</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="co">        Highest modal order used in calculation. The default is 60.</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="co">    -------</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="co">    Y : 3Nx3NxM numpy array</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="co">       Mobility matrix (including translational and rotational DoFs) at</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="co">       specified simulation positions. Translational and x/y rotational</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="co">       entries are grouped together for each coordinate.</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> dim[<span class="dv">0</span>]<span class="op">*</span>dim[<span class="dv">1</span>]<span class="op">*</span>dim[<span class="dv">2</span>]<span class="op">*</span>matProp[<span class="dv">0</span>]  <span class="co"># Total mass of plate</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>    mI <span class="op">=</span> dim[<span class="dv">2</span>]<span class="op">/</span>np.sqrt(<span class="dv">12</span>)  <span class="co"># Moment of inertia</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>    G <span class="op">=</span> matProp[<span class="dv">1</span>]<span class="op">/</span>(<span class="dv">3</span><span class="op">*</span>(<span class="dv">1</span><span class="op">-</span><span class="dv">2</span><span class="op">*</span><span class="fl">0.3</span>))  <span class="co"># Longitudinal stiffness (mu = 0.3)</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>    cl <span class="op">=</span> np.sqrt(G<span class="op">/</span>matProp[<span class="dv">0</span>])  <span class="co"># Longitudual wave speed</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>    npts <span class="op">=</span> np.size(pos, <span class="dv">1</span>)  <span class="co"># Number of measurement points</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>    ndof <span class="op">=</span> <span class="dv">3</span>  <span class="co"># Number of DoFs at each measurement point</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>    nModes <span class="op">=</span> numM<span class="op">**</span><span class="dv">2</span>  <span class="co"># Number of modes used in summation</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculate natural frequencies and mode shapes</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>    wn <span class="op">=</span> np.zeros(nModes, dtype<span class="op">=</span><span class="bu">complex</span>)  <span class="co"># Vector of radian frequencies</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> np.zeros([ndof<span class="op">*</span>npts, nModes], dtype<span class="op">=</span><span class="bu">complex</span>)  <span class="co"># Mode shape matrix</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>    ind <span class="op">=</span> <span class="dv">0</span>  <span class="co"># Mode index</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">int</span>(np.sqrt(nModes))):</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> m <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">int</span>(np.sqrt(nModes))):</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Natural frequency</span></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>            wn[ind] <span class="op">=</span> cl<span class="op">*</span>mI<span class="op">*</span>(np.pi<span class="op">**</span><span class="dv">2</span>)<span class="op">*</span>((m<span class="op">/</span>dim[<span class="dv">0</span>])<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (n<span class="op">/</span>dim[<span class="dv">1</span>])<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Translational mode shape</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>            r[<span class="dv">0</span>:ndof<span class="op">*</span>npts:<span class="dv">3</span>, ind] <span class="op">=</span> <span class="dv">2</span><span class="op">*</span>np.sin(np.pi<span class="op">*</span>m<span class="op">*</span>pos[<span class="dv">0</span>, :]<span class="op">/</span>dim[<span class="dv">0</span>]) <span class="op">*</span> <span class="op">\</span></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>                np.sin(np.pi<span class="op">*</span>n<span class="op">*</span>pos[<span class="dv">1</span>, :]<span class="op">/</span>dim[<span class="dv">1</span>])</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Rotational (x) mode shape</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>            r[<span class="dv">1</span>:ndof<span class="op">*</span>npts:<span class="dv">3</span>, ind] <span class="op">=</span> <span class="op">-</span><span class="dv">2</span><span class="op">*</span>(np.pi<span class="op">*</span>m<span class="op">/</span>dim[<span class="dv">0</span>]) <span class="op">*</span> <span class="op">\</span></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>                np.cos(np.pi<span class="op">*</span>m<span class="op">*</span>pos[<span class="dv">0</span>, :]<span class="op">/</span>dim[<span class="dv">0</span>]) <span class="op">*</span> <span class="op">\</span></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>                np.sin(np.pi<span class="op">*</span>n<span class="op">*</span>pos[<span class="dv">1</span>, :]<span class="op">/</span>dim[<span class="dv">1</span>])</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Rotational (y) mode shape</span></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>            r[<span class="dv">2</span>:ndof<span class="op">*</span>npts:<span class="dv">3</span>, ind] <span class="op">=</span> <span class="dv">2</span><span class="op">*</span>np.sin(np.pi<span class="op">*</span>m<span class="op">*</span>pos[<span class="dv">0</span>, :]<span class="op">/</span>dim[<span class="dv">0</span>]) <span class="op">*</span> <span class="op">\</span></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>                (np.pi<span class="op">*</span>n<span class="op">/</span>dim[<span class="dv">1</span>])<span class="op">*</span>np.cos(np.pi<span class="op">*</span>n<span class="op">*</span>pos[<span class="dv">1</span>, :]<span class="op">/</span>dim[<span class="dv">1</span>])</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>            ind <span class="op">=</span> ind <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>    wn2 <span class="op">=</span> (<span class="dv">1</span><span class="op">+</span><span class="ot">1j</span><span class="op">*</span>matProp[<span class="dv">2</span>])<span class="op">*</span>wn<span class="op">**</span><span class="dv">2</span>  <span class="co"># Add structural damping</span></span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculate mobility matrix</span></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>    Yout <span class="op">=</span> np.zeros([npts<span class="op">*</span>ndof, npts<span class="op">*</span>ndof, freq.shape[<span class="dv">0</span>]], dtype<span class="op">=</span><span class="bu">complex</span>)</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> fi <span class="kw">in</span> <span class="bu">range</span>(freq.shape[<span class="dv">0</span>]):</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>        w <span class="op">=</span> <span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>freq[fi]</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>        W2 <span class="op">=</span> np.ones([nModes, ], dtype<span class="op">=</span><span class="bu">complex</span>)<span class="op">*</span>w<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>        D <span class="op">=</span> wn2 <span class="op">-</span> W2  <span class="co"># Calculate denominator</span></span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>        Yout[:, :, fi] <span class="op">=</span> (<span class="ot">1j</span><span class="op">*</span>w<span class="op">/</span>m)<span class="op">*</span>r<span class="op">@</span>np.diag(<span class="dv">1</span><span class="op">/</span>D)<span class="op">@</span>r.T</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Yout</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="bd7c5db0" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>Code: Set plate properties and plot diagram of numerical example.</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># %% Material properties</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> <span class="fl">200E9</span>  <span class="co"># Young's modulus</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>rho <span class="op">=</span> <span class="dv">7000</span>  <span class="co"># Density</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>nu <span class="op">=</span> <span class="fl">0.05</span>  <span class="co"># Loss factor</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>nf <span class="op">=</span> <span class="dv">1000</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>freq <span class="op">=</span> np.logspace(np.log10(<span class="dv">100</span>), np.log10(<span class="dv">5000</span>), nf)  <span class="co"># Frequency array</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># %% Set-up plate geometery</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>lx <span class="op">=</span> <span class="dv">1</span>  <span class="co"># Plate length</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>ly <span class="op">=</span> <span class="fl">0.8</span>  <span class="co"># Plate width</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>lz <span class="op">=</span> <span class="fl">0.005</span>  <span class="co"># Plate depth</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>cx <span class="op">=</span> <span class="fl">0.35</span>  <span class="co"># A-B interface (x-distance)</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>n_rand <span class="op">=</span> <span class="dv">30</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>xi <span class="op">=</span> <span class="fl">0.025</span> <span class="op">+</span> rng.random(n_rand) <span class="op">*</span> (cx<span class="op">-</span><span class="fl">0.05</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>yi <span class="op">=</span> <span class="fl">0.025</span> <span class="op">+</span> rng.random(n_rand) <span class="op">*</span> (ly<span class="op">-</span><span class="fl">0.05</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># xi = np.array([0.035, 0.15, 0.26, 0.17, 0.23])  # A measurement points (x)</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># yi = np.array([0.53, 0.65, 0.25, 0.04, 0.77])  # A measurement points (y)</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>ni <span class="op">=</span> xi.shape[<span class="dv">0</span>]  <span class="co"># Number of interface points</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>xa <span class="op">=</span> np.array([<span class="fl">0.05</span>, <span class="fl">0.12</span>, <span class="fl">0.16</span>, <span class="fl">0.22</span>, <span class="fl">0.3</span>])  <span class="co"># A measurement points (x)</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>na <span class="op">=</span> xa.shape[<span class="dv">0</span>]  <span class="co"># Number of A points</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>ya <span class="op">=</span> np.array([<span class="fl">0.1</span>, <span class="fl">0.75</span>, <span class="fl">0.35</span>, <span class="fl">0.54</span>, <span class="fl">0.6</span>])  <span class="co"># A measurement points (y)</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>xb <span class="op">=</span> np.array([<span class="fl">0.5</span>, <span class="fl">0.6</span>, <span class="fl">0.85</span>, <span class="fl">0.8</span>, <span class="fl">0.45</span>])  <span class="co"># B measurement points (x)</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>nb <span class="op">=</span> xb.shape[<span class="dv">0</span>]  <span class="co"># Number of B points</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>yb <span class="op">=</span> np.array([<span class="fl">0.42</span>, <span class="fl">0.1</span>, <span class="fl">0.33</span>, <span class="fl">0.6</span>, <span class="fl">0.73</span>])  <span class="co"># B measurement points (y)</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">4.5</span>))</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>plt.xlim(<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">1.1</span>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>plt.ylim(<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.9</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>currentAxis <span class="op">=</span> plt.gca()</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>currentAxis.add_patch(Rectangle((<span class="dv">0</span>, <span class="dv">0</span>), lx, ly, facecolor<span class="op">=</span><span class="st">"grey"</span>))</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>plt.plot([cx, cx], [<span class="dv">0</span>, ly], color<span class="op">=</span><span class="st">"black"</span>, linestyle<span class="op">=</span><span class="st">'dashed'</span>, label<span class="op">=</span><span class="st">'Interface (c)'</span>)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>plt.plot(xi, yi, color<span class="op">=</span><span class="st">'g'</span>, linestyle<span class="op">=</span><span class="st">'None'</span>, marker<span class="op">=</span><span class="st">"^"</span>, markersize<span class="op">=</span><span class="fl">5.0</span>, label<span class="op">=</span><span class="st">'Internal DoFs (i)'</span>)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>plt.plot(xa, ya, color<span class="op">=</span><span class="st">'r'</span>, linestyle<span class="op">=</span><span class="st">'None'</span>, marker<span class="op">=</span><span class="st">"o"</span>, markersize<span class="op">=</span><span class="fl">5.0</span>, label<span class="op">=</span><span class="st">'Remote Source DoFs (a)'</span>)</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>plt.plot(xb, yb, color<span class="op">=</span><span class="st">'b'</span>, linestyle<span class="op">=</span><span class="st">'None'</span>, marker<span class="op">=</span><span class="st">"x"</span>, markersize<span class="op">=</span><span class="fl">5.0</span>, label<span class="op">=</span><span class="st">'Remote Receiver DoFs (b)'</span>)</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'x (m)'</span>)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'y (m)'</span>)</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>plt.legend(ncol <span class="op">=</span> <span class="dv">2</span>, loc<span class="op">=</span><span class="st">'upper center'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.2</span>))</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">'Figures/numsimdiag.png'</span>, dpi<span class="op">=</span><span class="dv">400</span>, bbox_inches<span class="op">=</span><span class="st">'tight'</span>)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>plt.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="fig-numsimdiag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-numsimdiag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Figures/numsimdiag.png" class="img-fluid figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-numsimdiag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Layout of numerical plate example. Green triangles are internal excitation DoFs <span class="math inline">\(i\)</span> and remote source DoFs <span class="math inline">\(a\)</span>. Blue crosses are remote receiver DoFs <span class="math inline">\(b\)</span>. The dashed line indicates the interface location <span class="math inline">\(c\)</span>, along which different numbers of interface DoFs are defined to represent different levels of interface completeness.
+</figcaption>
+</figure>
+</div>
+<p>Using the remote source (<span class="math inline">\(a\)</span>), interface (<span class="math inline">\(c\)</span>), and remote receiver (<span class="math inline">\(b\)</span>) DoFs defined above, we compute the FRF matrix of the full plate system and from this extract the direct transfer FRF matrix <span class="math inline">\(\mathbf{Y}_{Cba}\)</span>, alongside <span class="math inline">\(\mathbf{Y}_{Cbc_i}\)</span>, <span class="math inline">\(\mathbf{Y}_{Cc_ic_i}\)</span> and <span class="math inline">\(\mathbf{Y}_{Cc_ia}\)</span> which are used to reconstruct <span class="math inline">\(\mathbf{Y}_{Cba}^{(c_i)}\)</span> and compute the ICC. The result for different levels of interface discretisation (i.e.&nbsp;different numbers of interface points) is shown in <a href="#fig-numsimicc" class="quarto-xref">Figure&nbsp;3</a>. As expected, we see that as the number of interface DoFs increases, the ICC approaches 1, indicating a more complete interface representation.</p>
+<div id="4ede19f4" class="cell" data-execution_count="3">
+<details class="code-fold">
+<summary>Code: Compute ICC and TICC for different levels of interface completeness.</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># %% Compute direct and round trip FRF matrices and ICCs for different</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># levels of interface completeness</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>ind <span class="op">=</span> <span class="dv">0</span>  <span class="co"># Initialize index</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>nCond <span class="op">=</span> <span class="dv">5</span>  <span class="co"># Number of interface conditions</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>nC <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">15</span>])  <span class="co"># Number of interface DoFs (z, x/y rot)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>ICC_mac <span class="op">=</span> np.zeros((nCond, freq.shape[<span class="dv">0</span>]), dtype<span class="op">=</span><span class="bu">float</span>)  <span class="co"># Initialise</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>TICC <span class="op">=</span> np.zeros((nCond, freq.shape[<span class="dv">0</span>]), dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>Tba_ex0 <span class="op">=</span> np.zeros((freq.shape[<span class="dv">0</span>]), dtype<span class="op">=</span><span class="bu">complex</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>Tba_ex <span class="op">=</span> np.zeros((nCond, freq.shape[<span class="dv">0</span>]), dtype<span class="op">=</span><span class="bu">complex</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nc <span class="kw">in</span> nC:  <span class="co"># Compute ICC including tran z and x/y rot for different # DoFs</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    xc <span class="op">=</span> np.ones(nc)<span class="op">*</span>cx  <span class="co"># x coordinates of interface points</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    yc <span class="op">=</span> np.linspace(<span class="dv">1</span>, nc, nc)<span class="op">*</span>ly<span class="op">/</span>(nc<span class="op">+</span><span class="dv">1</span>)  <span class="co"># y coordinates of interface points</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> np.hstack((xi, xa, xb, xc))  <span class="co"># Combine all x coordinates</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> np.hstack((yi, ya, yb, yc))  <span class="co"># Combine all y coordinates</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    xy <span class="op">=</span> np.vstack((x, y))  <span class="co"># Form xy position array</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    Y <span class="op">=</span> simpSupPlateMS([lx, ly, lz],</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>                           [rho, E, nu], xy,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>                           freq, numM<span class="op">=</span><span class="dv">30</span>)  <span class="co"># Compute full FRF matrix</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    Yba <span class="op">=</span> Y[<span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na:<span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na<span class="op">+</span><span class="dv">3</span><span class="op">*</span>nb, <span class="dv">3</span><span class="op">*</span>ni:<span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na, :]  <span class="co"># Direct transfer FRF</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    YbaRT <span class="op">=</span> np.zeros(Yba.shape, dtype<span class="op">=</span><span class="bu">complex</span>)  <span class="co"># Allocate space</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    na_ <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    Tba <span class="op">=</span> np.zeros((<span class="dv">3</span><span class="op">*</span>nb, na_, nf), dtype<span class="op">=</span><span class="bu">complex</span>)  <span class="co"># Allocate space</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    Tba_ <span class="op">=</span> np.zeros((<span class="dv">3</span><span class="op">*</span>nb, na_, nf), dtype<span class="op">=</span><span class="bu">complex</span>)  <span class="co"># Allocate space</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> fi <span class="kw">in</span> <span class="bu">range</span>(freq.shape[<span class="dv">0</span>]):  <span class="co"># Loop over frequency</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        Ybc <span class="op">=</span> Y[<span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na:<span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na<span class="op">+</span><span class="dv">3</span><span class="op">*</span>nb, <span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na<span class="op">+</span><span class="dv">3</span><span class="op">*</span>nb:, fi]</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        Ycc <span class="op">=</span> Y[<span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na<span class="op">+</span><span class="dv">3</span><span class="op">*</span>nb:, <span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na<span class="op">+</span><span class="dv">3</span><span class="op">*</span>nb:, fi]</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>        Yca <span class="op">=</span> Y[<span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na<span class="op">+</span><span class="dv">3</span><span class="op">*</span>nb:, <span class="dv">3</span><span class="op">*</span>ni:<span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na, fi]</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>        YbaRT[:, :, fi] <span class="op">=</span> Ybc <span class="op">@</span> np.linalg.pinv(Ycc) <span class="op">@</span> Yca</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>        Yai <span class="op">=</span> Y[<span class="dv">3</span><span class="op">*</span>ni:<span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na, :<span class="dv">3</span><span class="op">*</span>ni,  fi]</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>        Ybi <span class="op">=</span> Y[<span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na:<span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na<span class="op">+</span><span class="dv">3</span><span class="op">*</span>nb, :<span class="dv">3</span><span class="op">*</span>ni,  fi]</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>        Yci <span class="op">=</span> Y[<span class="dv">3</span><span class="op">*</span>ni<span class="op">+</span><span class="dv">3</span><span class="op">*</span>na<span class="op">+</span><span class="dv">3</span><span class="op">*</span>nb:, :<span class="dv">3</span><span class="op">*</span>ni,  fi]</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>        T <span class="op">=</span> Ybi <span class="op">@</span> np.linalg.pinv(np.vstack((Yai[<span class="dv">0</span>:na_,:],Yci)))  <span class="co"># Transmissibility matrix - constrained at interface</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>        Tba[:,:,fi] <span class="op">=</span> T[:, :na_]  <span class="co"># Sub-transmissibility a-&gt;b</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>        Tba_[:,:,fi] <span class="op">=</span> Ybi <span class="op">@</span> np.linalg.pinv(Yai[<span class="dv">0</span>:na_,:])  <span class="co"># Transmissibility matrix - unconstrained</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="co"># TICC[ind,:] = np.mean(np.abs(Tba),axis=(0, 1))  # Compute TICC</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="co"># TICC[ind,:] = np.linalg.norm(Tba, axis=(0, 1), ord='fro')</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    Tba_ex[ind,:] <span class="op">=</span> Tba[<span class="dv">0</span>,<span class="dv">0</span>,:]</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    Tba_ex0[:] <span class="op">=</span> Tba_[<span class="dv">0</span>,<span class="dv">0</span>,:]</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    TICC[ind,:] <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> np.linalg.norm(Tba, axis<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">1</span>),<span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (np.linalg.norm(Tba, axis<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">1</span>),<span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> np.linalg.norm(Tba_, axis<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    ICC_mac[ind, :] <span class="op">=</span> MAC(np.concatenate(Yba),</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>                          np.concatenate(YbaRT))  <span class="co"># Compute correlation ICC</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    ind <span class="op">=</span> ind <span class="op">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="281e3b8d" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Code: Plot ICC result</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>plt.semilogx(freq, ICC_mac[<span class="dv">0</span>, :], label<span class="op">=</span><span class="st">'1'</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>plt.semilogx(freq, ICC_mac[<span class="dv">1</span>, :], label<span class="op">=</span><span class="st">'3'</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>plt.semilogx(freq, ICC_mac[<span class="dv">2</span>, :], label<span class="op">=</span><span class="st">'5'</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>plt.semilogx(freq, ICC_mac[<span class="dv">3</span>, :], label<span class="op">=</span><span class="st">'9'</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>plt.semilogx(freq, ICC_mac[<span class="dv">4</span>, :], label<span class="op">=</span><span class="st">'15'</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>plt.xlim((<span class="dv">100</span>, <span class="dv">5000</span>))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>plt.ylim((<span class="op">-</span><span class="fl">0.05</span>, <span class="fl">1.1</span>))</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>plt.legend(ncol <span class="op">=</span> <span class="dv">5</span>, loc<span class="op">=</span><span class="st">'upper center'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.2</span>))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Frequency (Hz)'</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'ICC (-)'</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">'Figures/numsimicc.png'</span>, dpi<span class="op">=</span><span class="dv">400</span>, bbox_inches<span class="op">=</span><span class="st">'tight'</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>plt.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="fig-numsimicc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-numsimicc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Figures/numsimicc.png" class="img-fluid figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-numsimicc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Results of ICC for different levels of interface discretisation
+</figcaption>
+</figure>
+</div>
+<p>To avoid measuring a full set of FRFs, particularly the interface FRF matrix <span class="math inline">\(\mathbf{Y}_{Ccc}\)</span>, the TICC instead relies on the blocking constraints present in the definition of GT when computed using the response measurements at the interface. This blocking effect can be seen by examining the change in a transmissibility between <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> as a different number of interface DoFs are included in <span class="math inline">\(c\)</span>, as illustrated in <a href="#fig-numsimtran" class="quarto-xref">Figure&nbsp;4</a>. We see a general descrease in the transmissibility magnitude as more interface DoFs are included, indicating the blocking of transmission paths across the interface.</p>
+<div id="729131c7" class="cell" data-execution_count="5">
+<details class="code-fold">
+<summary>Code: Plot example transmissibilities</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>plt.loglog(freq, np.<span class="bu">abs</span>(Tba_ex0[:]),<span class="st">'k'</span>, label<span class="op">=</span><span class="st">'Unconstrained'</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>plt.loglog(freq, np.<span class="bu">abs</span>(Tba_ex[<span class="dv">0</span>, :]), label<span class="op">=</span><span class="st">'1'</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>plt.loglog(freq, np.<span class="bu">abs</span>(Tba_ex[<span class="dv">1</span>, :]), label<span class="op">=</span><span class="st">'3'</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>plt.loglog(freq, np.<span class="bu">abs</span>(Tba_ex[<span class="dv">2</span>, :]), label<span class="op">=</span><span class="st">'5'</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>plt.loglog(freq, np.<span class="bu">abs</span>(Tba_ex[<span class="dv">3</span>, :]), label<span class="op">=</span><span class="st">'9'</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>plt.loglog(freq, np.<span class="bu">abs</span>(Tba_ex[<span class="dv">4</span>, :]), label<span class="op">=</span><span class="st">'15'</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>plt.xlim((<span class="dv">100</span>, <span class="dv">5000</span>))</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.ylim((-0.05, 1.1))</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>plt.legend(ncol <span class="op">=</span> <span class="dv">6</span>, loc<span class="op">=</span><span class="st">'upper center'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.2</span>))</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Frequency (Hz)'</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Transmissibility (-)'</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">'Figures/numsimtran.png'</span>, dpi<span class="op">=</span><span class="dv">400</span>, bbox_inches<span class="op">=</span><span class="st">'tight'</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>plt.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="fig-numsimtran" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-numsimtran-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Figures/numsimtran.png" class="img-fluid figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-numsimtran-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Example transmissibilities obtained from different levels of interface discretisation
+</figcaption>
+</figure>
+</div>
+<p>The blocking effect is more apparent when considering the TICC metric, as shown in <a href="#fig-numsimticc" class="quarto-xref">Figure&nbsp;5</a>. As with the ICC, we see that as the level of interface discretisation is increased, the TICC tends to a value of 1, indicating a complete interface. It should be noted that whilst the ICC and TICC follow the same general trend, they quantify completeness in different ways, and are therefore not expected to give identical results.</p>
+<div id="749688fc" class="cell" data-execution_count="6">
+<details class="code-fold">
+<summary>Code: Plot TICC result</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>plt.semilogx(freq, TICC[<span class="dv">0</span>, :], label<span class="op">=</span><span class="st">'1'</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>plt.semilogx(freq, TICC[<span class="dv">1</span>, :], label<span class="op">=</span><span class="st">'3'</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>plt.semilogx(freq, TICC[<span class="dv">2</span>, :], label<span class="op">=</span><span class="st">'5'</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>plt.semilogx(freq, TICC[<span class="dv">3</span>, :], label<span class="op">=</span><span class="st">'9'</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>plt.semilogx(freq, TICC[<span class="dv">4</span>, :], label<span class="op">=</span><span class="st">'15'</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>plt.xlim((<span class="dv">100</span>, <span class="dv">5000</span>))</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>plt.ylim((<span class="op">-</span><span class="fl">0.05</span>, <span class="fl">1.05</span>))</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>plt.legend(ncol <span class="op">=</span> <span class="dv">5</span>, loc<span class="op">=</span><span class="st">'upper center'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.2</span>))</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Frequency (Hz)'</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'TICC (-)'</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">'Figures/numsimticc.png'</span>, dpi<span class="op">=</span><span class="dv">400</span>, bbox_inches<span class="op">=</span><span class="st">'tight'</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>plt.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="fig-numsimticc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-numsimticc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Figures/numsimticc.png" class="img-fluid figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-numsimticc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Results of TICC for different levels of interface discretisation
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-experimental" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Experimental example - coupled beam-plate system</h1>
+<p>In this section we compare the ICC and TICC on a simple experimental case study. The assembly under study is shown in <a href="#fig-expPhoto" class="quarto-xref">Figure&nbsp;6</a> and comprises a steel beam rigidly coupled to a perspex plate at a single connection point.</p>
+<p>The interface connection is instrumented by three triaxial accelerometers and excited by 9 forces. A standard Virtual Point (VP) transformation is used to obtain a set of co-located interface DoFs at <span class="math inline">\(c\)</span> in the translational <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> directions and corresponding rotations <span class="math inline">\(\alpha\)</span>, <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\gamma\)</span>. To the plate we attatch two triaxial and 5 uniaxial accelerometers acting as our <span class="math inline">\(b\)</span> DoFs for both ICC and TICC. Two further triaxials are fixed to the beam; for the TICC these act as the source-side <span class="math inline">\(a\)</span> DoFs. In addition to the interface excitations, we excite the beam at 16 different locations; for the TICC these act as a set of ‘internal’ forces used to generate independent response vectors at <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span>. For the ICC, these excitations instead act as the <span class="math inline">\(a\)</span> DoFs (the source-side triaxials are not used). It should be noted that the excitations are purposefully performed in <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> direction so to fully excite the interface. As such we would expect that to acheive a complete interface representation, all interface DoFs should be necessary.</p>
+<div id="fig-expPhoto" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-expPhoto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row quarto-layout-valign-bottom">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-expPhoto" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-expPhoto1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-expPhoto1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Figures/expPhoto1.jpg" class="img-fluid figure-img" style="width:100.0%" data-ref-parent="fig-expPhoto">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-expPhoto1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Wide shot.
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-expPhoto" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-expPhoto2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-expPhoto2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Figures/expPhoto2.jpg" class="img-fluid figure-img" style="width:100.0%" data-ref-parent="fig-expPhoto">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-expPhoto2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Interface close up.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-expPhoto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Photo of experimental assembly used to compare the ICC and TICC.
+</figcaption>
+</figure>
+</div>
+<p>Using the collected FRF data we compute the ICC and TICC for three different interface representations, including: <em>all</em> DoFs, <em>translational-only</em> DoFs (<span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, <span class="math inline">\(z\)</span>), and <em>translational+rotational</em> DoFs (<span class="math inline">\(z\)</span>, <span class="math inline">\(\alpha\)</span>, and <span class="math inline">\(\beta\)</span>).</p>
+<p>To compute the ICC we first reconstruct the FRF <span class="math inline">\(\mathbf{Y}_{Cba}^{(c_i)} = \mathbf{Y}_{Cbc_i}\mathbf{Y}_{Cc_ic_i}^{-1}\mathbf{Y}_{Cc_ia}\)</span>, which for a complete interface should yield exactly the transfer FRF <span class="math inline">\(\mathbf{Y}_{Cba}\)</span>. Shown in <a href="#fig-expobval" class="quarto-xref">Figure&nbsp;7</a> is an example of this reconstruction for each of the considered interface representations. We see that for the particular excitation and response positions chosen, <em>all</em> DoFs yields an FRF in close visual agreement with the direct measurement. Also in close agreement is that obtained when using <em>tran+rot</em> DoFs. In contrast, using the <em>tran-only</em> representation we see some notable deviations in the mid-high frequencies. At low frequencies however, we see that the <em>tran-only</em> DoFs do reasonably well, yielding an FRF with significantly less noise; this is on account of omitting the rotational DoFs which are known to have a greater sensitity to noise.</p>
+<div id="09539347" class="cell" data-execution_count="7">
+<details class="code-fold">
+<summary>Code: Compute ICC and TICC for experimental example.</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> scipy <span class="im">as</span> sp</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> scipy.io <span class="im">as</span> sio</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> MAC(a,b):</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">    Compute MAC similatiry criterion between complex vectors a and b</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">    Parameters</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">    ----------</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">    a : np.array, 1 or 2D (2nd dimension should be frequency)</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co">        Complex vector.</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="co">    b : np.array, 1 or 2D (2nd dimension should be frequency)</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="co">        Complex vector.</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co">    -------</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="co">    MAC_out : np.array, 1D</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="co">        MAC similartity (0&lt;MAC&lt;1).</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(a.shape) <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>        MAC_out <span class="op">=</span> np.<span class="bu">abs</span>(np.inner(a,np.conj(b)))<span class="op">**</span><span class="dv">2</span><span class="op">/</span>(np.<span class="bu">abs</span>(np.inner(a,np.conj(a)))<span class="op">*</span>np.<span class="bu">abs</span>(np.inner(b,np.conj(b))))</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> <span class="bu">len</span>(a.shape) <span class="op">==</span> <span class="dv">2</span>:</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>        MAC_out <span class="op">=</span> np.zeros(a.shape[<span class="dv">1</span>],dtype <span class="op">=</span> <span class="bu">float</span>)</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> fi <span class="kw">in</span> <span class="bu">range</span>(a.shape[<span class="dv">1</span>]):</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>            MAC_out[fi] <span class="op">=</span> np.<span class="bu">abs</span>(np.inner(a[:,fi],np.conj(b[:,fi])))<span class="op">**</span><span class="dv">2</span><span class="op">/</span>(np.<span class="bu">abs</span>(np.inner(a[:,fi],np.conj(a[:,fi])))<span class="op">*</span>np.<span class="bu">abs</span>(np.inner(b[:,fi],np.conj(b[:,fi]))))</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> MAC_out</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> VP(fPos, sPos, fe, se, vpPos):</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Implement Virtual Point transformation for single connection</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a><span class="co">    Args:</span></span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a><span class="co">        H (3D np.array (M x N x f), dtype=complex):</span></span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a><span class="co">            FRF matrix</span></span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a><span class="co">        fPos (2D np.array (N x 3), dtype=real):</span></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a><span class="co">            x, y, z coordinates of force positions</span></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a><span class="co">        sPos (2D np.array (M x 3), dtype=real):</span></span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a><span class="co">            x, y, z coordinates of sensor positions</span></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a><span class="co">        fe (2D np.array (N x 3), dtype=real):</span></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a><span class="co">            ex, ey, ez orientation of applied forces</span></span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a><span class="co">        se (2D np.array (M x 3), dtype=real):</span></span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a><span class="co">            ex, ey, ez orientation of sensors</span></span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a><span class="co">        vpPos (1D np.array (3 x 1), dtype=real):</span></span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a><span class="co">            x, y, z position of virtual points</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>    fRPos <span class="op">=</span> fPos<span class="op">-</span>vpPos  <span class="co"># Force position relative to VP</span></span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>    sRPos <span class="op">=</span> sPos<span class="op">-</span>vpPos  <span class="co"># Sensor position relative to VP</span></span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>    Rs <span class="op">=</span> np.zeros((sPos.shape[<span class="dv">0</span>], <span class="dv">6</span>))</span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> si <span class="kw">in</span> <span class="bu">range</span>(sPos.shape[<span class="dv">0</span>]):</span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Build transformation matrix for each response point</span></span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>        Rsi <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, sRPos[si, <span class="dv">2</span>], <span class="op">-</span>sRPos[si, <span class="dv">1</span>]],</span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>                        [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="op">-</span>sRPos[si, <span class="dv">2</span>], <span class="dv">0</span>, sRPos[si, <span class="dv">0</span>]],</span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>                        [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, sRPos[si, <span class="dv">1</span>], <span class="op">-</span>sRPos[si, <span class="dv">0</span>], <span class="dv">0</span>]])</span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Sensor displacement due to Virtual Point displacement</span></span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>        <span class="co"># (1x6 vector for each sensor):</span></span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>        Rs[si, :] <span class="op">=</span> se[si, :]<span class="op">@</span>Rsi</span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>    Ts <span class="op">=</span> np.linalg.pinv(Rs)</span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>    Rf <span class="op">=</span> np.zeros((fPos.shape[<span class="dv">0</span>], <span class="dv">6</span>))</span>
+<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> fi <span class="kw">in</span> <span class="bu">range</span>(fPos.shape[<span class="dv">0</span>]):</span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Build transformation matrix for each response point</span></span>
+<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>        Rfi <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, fRPos[fi, <span class="dv">2</span>], <span class="op">-</span>fRPos[fi, <span class="dv">1</span>]],</span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>                        [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="op">-</span>fRPos[fi, <span class="dv">2</span>], <span class="dv">0</span>, fRPos[fi, <span class="dv">0</span>]],</span>
+<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>                        [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, fRPos[fi, <span class="dv">1</span>], <span class="op">-</span>fRPos[fi, <span class="dv">0</span>], <span class="dv">0</span>]])</span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Sensor displacement due to Virtual Point displacement</span></span>
+<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>        <span class="co"># (1x6 vector for each sensor):</span></span>
+<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>        Rf[fi, :] <span class="op">=</span> Rfi.T<span class="op">@</span>fe[fi, :].T</span>
+<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>        Tf <span class="op">=</span> np.linalg.pinv(Rf)</span>
+<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Ts, Tf, Rs, Rf</span>
+<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a><span class="co"># Load data</span></span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a>nf <span class="op">=</span> <span class="dv">27</span></span>
+<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>nr <span class="op">=</span> <span class="dv">26</span></span>
+<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> sio.loadmat(<span class="st">'Data/Test1/f1.mat'</span>)</span>
+<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> temp[<span class="st">"Data1_X_MT_FRF_H1_10Xplus_29Zplus_Imag"</span>]</span>
+<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a>H <span class="op">=</span> np.zeros((f.shape[<span class="dv">0</span>], nr, nf), dtype<span class="op">=</span><span class="bu">complex</span>)</span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>COH <span class="op">=</span> np.zeros((f.shape[<span class="dv">0</span>], nr, nf), dtype<span class="op">=</span><span class="bu">complex</span>)</span>
+<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>,nf):</span>
+<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">=</span> sio.loadmat(<span class="st">'Data/Test1/f'</span> <span class="op">+</span> <span class="bu">str</span>(i) <span class="op">+</span> <span class="st">'.mat'</span>)</span>
+<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>,nr):</span>
+<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a>        H[:,j<span class="op">-</span><span class="dv">1</span>,i<span class="op">-</span><span class="dv">1</span>] <span class="op">=</span> (temp[<span class="st">'Data1_MT_FRF_H1_'</span> <span class="op">+</span> <span class="bu">str</span>(j) <span class="op">+</span> <span class="st">'Xplus_29Zplus_Real'</span>] <span class="op">+</span> <span class="ot">1j</span><span class="op">*</span>temp[<span class="st">'Data1_MT_FRF_H1_'</span> <span class="op">+</span> <span class="bu">str</span>(j) <span class="op">+</span><span class="st">'Xplus_29Zplus_Imag'</span>]).squeeze()</span>
+<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a>        COH[:,j<span class="op">-</span><span class="dv">1</span>,i<span class="op">-</span><span class="dv">1</span>] <span class="op">=</span> (temp[<span class="st">'Data1_MT_Coherence_'</span> <span class="op">+</span> <span class="bu">str</span>(j) <span class="op">+</span> <span class="st">'Xplus_29Zplus'</span>] <span class="op">+</span> <span class="ot">1j</span><span class="op">*</span>temp[<span class="st">'Data1_MT_Coherence_'</span> <span class="op">+</span> <span class="bu">str</span>(j) <span class="op">+</span><span class="st">'Xplus_29Zplus'</span>]).squeeze()</span>
+<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a><span class="co"># Built TMs</span></span>
+<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>E1 <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>],[<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>],[<span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>]])</span>
+<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a>E2 <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>],[<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>],[<span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>]])</span>
+<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a>E3 <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>],[<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>],[<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>]])</span>
+<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a>R1 <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">15</span>, <span class="op">-</span><span class="dv">25</span>, <span class="dv">20</span>])<span class="op">*</span><span class="fl">1e-3</span></span>
+<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a>R2 <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">25</span>, <span class="dv">15</span>, <span class="dv">20</span>])<span class="op">*</span><span class="fl">1e-3</span></span>
+<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a>R3 <span class="op">=</span> np.array([<span class="dv">15</span>, <span class="dv">25</span>, <span class="dv">5</span>])<span class="op">*</span><span class="fl">1e-3</span></span>
+<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a>sPos <span class="op">=</span> np.stack((R1,R1,R1,R2,R2,R2,R3,R3,R3))</span>
+<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a>se <span class="op">=</span> np.vstack((E1,E2,E3))</span>
+<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a>e1 <span class="op">=</span> np.array([<span class="dv">0</span>,<span class="dv">0</span>,<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a>e2 <span class="op">=</span> np.array([<span class="dv">0</span>,<span class="dv">0</span>,<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a>e3 <span class="op">=</span> np.array([<span class="dv">0</span>,<span class="dv">0</span>,<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a>e4 <span class="op">=</span> np.array([<span class="dv">0</span>,<span class="dv">0</span>,<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a>e5 <span class="op">=</span> np.array([<span class="dv">0</span>,<span class="dv">1</span>, <span class="dv">0</span>])</span>
+<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a>e6 <span class="op">=</span> np.array([<span class="dv">0</span>,<span class="op">-</span><span class="dv">1</span>,<span class="dv">0</span>])</span>
+<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a>e7 <span class="op">=</span> np.array([<span class="dv">0</span>,<span class="op">-</span><span class="dv">1</span>,<span class="dv">0</span>])</span>
+<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a>e8 <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>])</span>
+<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a>e9 <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>])</span>
+<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a>r1 <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">15</span>, <span class="dv">0</span>, <span class="dv">35</span>])<span class="op">*</span><span class="fl">1e-3</span></span>
+<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a>r2 <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">15</span>, <span class="dv">35</span>])<span class="op">*</span><span class="fl">1e-3</span></span>
+<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a>r3 <span class="op">=</span> np.array([<span class="dv">15</span>, <span class="dv">0</span>, <span class="dv">35</span>])<span class="op">*</span><span class="fl">1e-3</span></span>
+<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a>r4 <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="op">-</span><span class="dv">15</span>, <span class="dv">35</span>])<span class="op">*</span><span class="fl">1e-3</span></span>
+<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a>r5 <span class="op">=</span> np.array([<span class="dv">15</span>, <span class="op">-</span><span class="dv">20</span>, <span class="dv">20</span>])<span class="op">*</span><span class="fl">1e-3</span></span>
+<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a>r6 <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">20</span>])<span class="op">*</span><span class="fl">1e-3</span></span>
+<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a>r7 <span class="op">=</span> np.array([<span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">20</span>])<span class="op">*</span><span class="fl">1e-3</span></span>
+<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a>r8 <span class="op">=</span> np.array([<span class="dv">20</span>, <span class="dv">15</span>, <span class="dv">25</span><span class="op">/</span><span class="dv">2</span>])<span class="op">*</span><span class="fl">1e-3</span></span>
+<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a>r9 <span class="op">=</span> np.array([<span class="dv">20</span>, <span class="op">-</span><span class="dv">15</span>, <span class="dv">25</span><span class="op">/</span><span class="dv">2</span>])<span class="op">*</span><span class="fl">1e-3</span></span>
+<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a>fe <span class="op">=</span> np.stack((e1,e2,e3,e4,e5,e6,e7,e8,e9))</span>
+<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a>fPos <span class="op">=</span> np.stack((r1,r2,r3,r4,r5,r6,r7,r8,r9))</span>
+<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a>Ts_c, Tf_c, Rs, Rf <span class="op">=</span> VP(fPos, sPos, fe, se, np.array([<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>]))</span>
+<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a>Tr <span class="op">=</span> sp.linalg.block_diag(Ts_c,np.eye(<span class="dv">6</span>),np.eye(<span class="dv">11</span>))</span>
+<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a>Tf <span class="op">=</span> sp.linalg.block_diag(Tf_c,np.eye(<span class="dv">18</span>))</span>
+<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-123"><a href="#cb7-123" aria-hidden="true" tabindex="-1"></a>Hvp <span class="op">=</span> Tr<span class="op">@</span>H<span class="op">@</span>Tf.T</span>
+<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a>Yba_all <span class="op">=</span> Hvp[:,<span class="dv">12</span>:,:<span class="dv">6</span>]<span class="op">@</span>np.linalg.inv(Hvp[:,:<span class="dv">6</span>,:<span class="dv">6</span>])<span class="op">@</span>Hvp[:,:<span class="dv">6</span>,<span class="dv">6</span>:]</span>
+<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a>Yba_xyz <span class="op">=</span> Hvp[:,<span class="dv">12</span>:,:<span class="dv">3</span>]<span class="op">@</span>np.linalg.inv(Hvp[:,:<span class="dv">3</span>,:<span class="dv">3</span>])<span class="op">@</span>Hvp[:,:<span class="dv">3</span>,<span class="dv">6</span>:]</span>
+<span id="cb7-127"><a href="#cb7-127" aria-hidden="true" tabindex="-1"></a>Yba_zαβ <span class="op">=</span> Hvp[:,<span class="dv">12</span>:,<span class="dv">2</span>:<span class="dv">5</span>]<span class="op">@</span>np.linalg.inv(Hvp[:,<span class="dv">2</span>:<span class="dv">5</span>,<span class="dv">2</span>:<span class="dv">5</span>])<span class="op">@</span>Hvp[:,<span class="dv">2</span>:<span class="dv">5</span>,<span class="dv">6</span>:] </span>
+<span id="cb7-128"><a href="#cb7-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-129"><a href="#cb7-129" aria-hidden="true" tabindex="-1"></a>ICC_all <span class="op">=</span> np.zeros((f.shape[<span class="dv">0</span>]),dtype<span class="op">=</span><span class="bu">complex</span>)</span>
+<span id="cb7-130"><a href="#cb7-130" aria-hidden="true" tabindex="-1"></a>ICC_xyz <span class="op">=</span> np.zeros((f.shape[<span class="dv">0</span>]),dtype<span class="op">=</span><span class="bu">complex</span>)</span>
+<span id="cb7-131"><a href="#cb7-131" aria-hidden="true" tabindex="-1"></a>ICC_zαβ <span class="op">=</span> np.zeros((f.shape[<span class="dv">0</span>]),dtype<span class="op">=</span><span class="bu">complex</span>)</span>
+<span id="cb7-132"><a href="#cb7-132" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(f.shape[<span class="dv">0</span>]):</span>
+<span id="cb7-133"><a href="#cb7-133" aria-hidden="true" tabindex="-1"></a>    ICC_all[i] <span class="op">=</span> MAC(Hvp[i, <span class="dv">12</span>:, <span class="dv">6</span>:].flatten(), Yba_all[i,:,:].flatten())</span>
+<span id="cb7-134"><a href="#cb7-134" aria-hidden="true" tabindex="-1"></a>    ICC_xyz[i] <span class="op">=</span> MAC(Hvp[i, <span class="dv">12</span>:, <span class="dv">6</span>:].flatten(), Yba_xyz[i,:,:].flatten())</span>
+<span id="cb7-135"><a href="#cb7-135" aria-hidden="true" tabindex="-1"></a>    ICC_zαβ[i] <span class="op">=</span> MAC(Hvp[i, <span class="dv">12</span>:, <span class="dv">6</span>:].flatten(), Yba_zαβ[i,:,:].flatten())</span>
+<span id="cb7-136"><a href="#cb7-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-137"><a href="#cb7-137" aria-hidden="true" tabindex="-1"></a>Uc <span class="op">=</span> Hvp[:,:<span class="dv">6</span>,<span class="dv">6</span>:]</span>
+<span id="cb7-138"><a href="#cb7-138" aria-hidden="true" tabindex="-1"></a>Ua <span class="op">=</span> Hvp[:,<span class="dv">6</span>:<span class="dv">12</span>,<span class="dv">6</span>:]</span>
+<span id="cb7-139"><a href="#cb7-139" aria-hidden="true" tabindex="-1"></a>Ub <span class="op">=</span> Hvp[:,<span class="dv">12</span>:,<span class="dv">6</span>:]</span>
+<span id="cb7-140"><a href="#cb7-140" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> Ub <span class="op">@</span> np.linalg.pinv(np.concat((Ua,Uc),axis<span class="op">=</span><span class="dv">1</span>))  <span class="co"># Transmissibility matrix - constrained at interface</span></span>
+<span id="cb7-141"><a href="#cb7-141" aria-hidden="true" tabindex="-1"></a>Tba <span class="op">=</span> T[:, :, :<span class="dv">6</span>]  <span class="co"># Sub-transmissibility a-&gt;b</span></span>
+<span id="cb7-142"><a href="#cb7-142" aria-hidden="true" tabindex="-1"></a>Tba_<span class="op">=</span> Ub <span class="op">@</span> np.linalg.pinv(Ua)  <span class="co">#</span></span>
+<span id="cb7-143"><a href="#cb7-143" aria-hidden="true" tabindex="-1"></a>TICC_all <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> np.linalg.norm(Tba, axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>),<span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (np.linalg.norm(Tba, axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>),<span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> np.linalg.norm(Tba_, axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb7-144"><a href="#cb7-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a>Uc_xyz <span class="op">=</span> Hvp[:,:<span class="dv">3</span>,<span class="dv">6</span>:]</span>
+<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> Ub <span class="op">@</span> np.linalg.pinv(np.concat((Ua,Uc_xyz),axis<span class="op">=</span><span class="dv">1</span>))  <span class="co"># Transmissibility matrix - constrained at interface</span></span>
+<span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a>Tba <span class="op">=</span> T[:, :, :<span class="dv">6</span>]  <span class="co"># Sub-transmissibility a-&gt;b</span></span>
+<span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a>Tba_<span class="op">=</span> Ub <span class="op">@</span> np.linalg.pinv(Ua)  <span class="co">#</span></span>
+<span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a>TICC_xyz <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> np.linalg.norm(Tba, axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>),<span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (np.linalg.norm(Tba, axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>),<span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> np.linalg.norm(Tba_, axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb7-150"><a href="#cb7-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a>Uc_zαβ <span class="op">=</span> Hvp[:,<span class="dv">2</span>:<span class="dv">5</span>,<span class="dv">6</span>:]</span>
+<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> Ub <span class="op">@</span> np.linalg.pinv(np.concat((Ua,Uc_zαβ),axis<span class="op">=</span><span class="dv">1</span>))  <span class="co"># Transmissibility matrix - constrained at interface</span></span>
+<span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a>Tba <span class="op">=</span> T[:, :, :<span class="dv">6</span>]  <span class="co"># Sub-transmissibility a-&gt;b</span></span>
+<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a>Tba_<span class="op">=</span> Ub <span class="op">@</span> np.linalg.pinv(Ua)  <span class="co">#</span></span>
+<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a>TICC_zαβ <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> np.linalg.norm(Tba, axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>),<span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (np.linalg.norm(Tba, axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>),<span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> np.linalg.norm(Tba_, axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="19839d52" class="cell" data-execution_count="8">
+<details class="code-fold">
+<summary>Code: Plot example FRF reconstructions</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>n,m <span class="op">=</span> <span class="dv">2</span>,<span class="dv">1</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>plt.loglog(f, np.<span class="bu">abs</span>(Hvp[:, <span class="dv">12</span><span class="op">+</span>n, <span class="dv">6</span><span class="op">+</span>m]), <span class="st">'k'</span>, label<span class="op">=</span><span class="st">'Meas'</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>plt.loglog(f, np.<span class="bu">abs</span>(Yba_all[:, <span class="dv">0</span><span class="op">+</span>n, <span class="dv">0</span><span class="op">+</span>m]), label<span class="op">=</span><span class="st">'All'</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>plt.loglog(f, np.<span class="bu">abs</span>(Yba_xyz[:, <span class="dv">0</span><span class="op">+</span>n, <span class="dv">0</span><span class="op">+</span>m]), label<span class="op">=</span><span class="st">'xyz'</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>plt.loglog(f, np.<span class="bu">abs</span>(Yba_zαβ[:, <span class="dv">0</span><span class="op">+</span>n, <span class="dv">0</span><span class="op">+</span>m]), label<span class="op">=</span><span class="st">'zαβ'</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>plt.xlim((<span class="dv">10</span>, <span class="dv">5000</span>))</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.ylim((-0.05, 1.05))</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>plt.legend(ncol <span class="op">=</span> <span class="dv">5</span>, loc<span class="op">=</span><span class="st">'upper center'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.2</span>))</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Frequency (Hz)'</span>)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'A (m/Ns$^2$)'</span>)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">'Figures/expobval.png'</span>, dpi<span class="op">=</span><span class="dv">400</span>, bbox_inches<span class="op">=</span><span class="st">'tight'</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>plt.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="fig-expobval" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-expobval-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Figures/expobval.png" class="img-fluid figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-expobval-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Example FRF reconstructions (as used by the ICC) obtained using different levels of interface discretisation
+</figcaption>
+</figure>
+</div>
+<p>The results in <a href="#fig-expobval" class="quarto-xref">Figure&nbsp;7</a> show just one FRF of the <span class="math inline">\(11\times 16\)</span> FRF matrix <span class="math inline">\(\mathbf{Y}_{Cba}^{(c_i)}\)</span>. The ICC provides a single value comparison of all reconstructed FRFs together. We plot the computed ICC for each interface representation in <a href="#fig-expicc" class="quarto-xref">Figure&nbsp;8</a>. As expected, we see that in the mid-high frequency including <em>all</em> DoFs yields the highest level of completeness, followed by the <em>tran+rot</em> representation which drops off at higher frequencies. The <em>tran-only</em> DoFs perform poorly across the entire frequency range, though still perform best at low frequencies.</p>
+<p>It should be noted that at low frequencies, the low ICC is not a result of incompleteness, rather the influence of noise on the measured FRFs.</p>
+<div id="e8370914" class="cell" data-execution_count="9">
+<details class="code-fold">
+<summary>Code: Plot experimental ICC</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>plt.semilogx(f, np.<span class="bu">abs</span>(ICC_all),label<span class="op">=</span><span class="st">'All'</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>plt.semilogx(f, np.<span class="bu">abs</span>(ICC_xyz),label<span class="op">=</span><span class="st">'xyz'</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>plt.semilogx(f, np.<span class="bu">abs</span>(ICC_zαβ),label<span class="op">=</span><span class="st">'zαβ'</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>plt.xlim((<span class="dv">10</span>, <span class="dv">5000</span>))</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.ylim((-0.05, 1.05))</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>plt.legend(ncol <span class="op">=</span> <span class="dv">5</span>, loc<span class="op">=</span><span class="st">'upper center'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.2</span>))</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Frequency (Hz)'</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'ICC (-)'</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">'Figures/expICC.png'</span>, dpi<span class="op">=</span><span class="dv">400</span>, bbox_inches<span class="op">=</span><span class="st">'tight'</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>plt.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="fig-expicc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-expicc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Figures/expICC.png" class="img-fluid figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-expicc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: ICC of experimental case study using different interface representatons: all DoFs, translaitonal xyz, and translational z with x/y rotations
+</figcaption>
+</figure>
+</div>
+<p>Shown in <a href="#fig-expticc" class="quarto-xref">Figure&nbsp;9</a> are the TICCs for each of the representations used above. Note that in this example, to enable fair comparison with the ICC, the TICCs are obtained using FRF-based measurements of the GT, as opposed to operational responses.</p>
+<p>The results of the TICC largely follow the that of the ICC, as expected given that they are fundementally based on the same blocking constaints. Over the mid frequency range the <em>all</em> and <em>tran+rot</em> representations are in good agreement and indicate high level of completeness. At higher frequencies we see the <em>tran+rot</em> TICC begin to fall off, indicating an imporant contribution of the neglected in-plane/rotational <span class="math inline">\(z\)</span> DoFs over this range. Like the ICC, the <em>tran-only</em> representation performs poorly over the entire frequency range. Overall, comparing <a href="#fig-expicc" class="quarto-xref">Figure&nbsp;8</a> and <a href="#fig-expticc" class="quarto-xref">Figure&nbsp;9</a> we see strong similarities between the two metrics.</p>
+<div id="e14d7de0" class="cell" data-execution_count="10">
+<details class="code-fold">
+<summary>Code: Plot experimental TICC</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>plt.semilogx(f, np.<span class="bu">abs</span>(TICC_all),label<span class="op">=</span><span class="st">'All'</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>plt.semilogx(f, np.<span class="bu">abs</span>(TICC_xyz),label<span class="op">=</span><span class="st">'xyz'</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>plt.semilogx(f, np.<span class="bu">abs</span>(TICC_zαβ),label<span class="op">=</span><span class="st">'zαβ'</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>plt.xlim((<span class="dv">10</span>, <span class="dv">5000</span>))</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.ylim((-0.05, 1.05))</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>plt.legend(ncol <span class="op">=</span> <span class="dv">5</span>, loc<span class="op">=</span><span class="st">'upper center'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.2</span>))</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Frequency (Hz)'</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'TICC (-)'</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">'Figures/expTICC.png'</span>, dpi<span class="op">=</span><span class="dv">400</span>, bbox_inches<span class="op">=</span><span class="st">'tight'</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>plt.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="fig-expticc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-expticc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Figures/expTICC.png" class="img-fluid figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-expticc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: TICC of experimental case study using different interface representatons: all DoFs, translaitonal xyz, and translational z with x/y rotations
+</figcaption>
+</figure>
+</div>
+<p>From an experimental perspective we beleive that of the two metrics the TICC is the more robust, as it relies on only a single set of source-side excitations, which can be either artifical or operational in nature. In contrast, the ICC requires excitations both remotely on the source and around the connecting interface. These latter excitations are often difficult to perform on real engineering sturcutres due to limited access to the interface, and so can introduce significant errors. Recalling that the interface FRF <span class="math inline">\(\mathbf{Y}_{Ccc}\)</span> must be inverted for the ICC these interface excitations are also the most important to get right as any errors are amplified by the inversion process. As such, it can be quite time consuming to obtain relibale interface excitations.</p>
+<p>For the TICC, the only additional requirement over the ICC is the attachement of some reponse sensors on the source; this is the cost of avoiding interface excitations.</p>
+</section>
+<section id="sec-conclusions" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Conclusions</h1>
+<p>In this paper we have proposed a generalised transmissibility-based interface completeness criterion termed the TICC.</p>
+<p>Whilst the ICC and TICC share the same purpose–to quantify the level of interface completeness–they do so in different ways and so should be interpreted differently. The ICC describes how well a set of artifical blocked forces, obtained over the interface <span class="math inline">\(c\)</span>, can reproduce the response within the recevier, which is measured directly and used as a comparison. The TICC instead considers the (normalised) signal level within the receiver before and after the measured interface DoFs are constrained, with the understanding that for a complete interface the signal level should be 0.</p>
+<p>We compare the ICC and TICC on a pair of numerical and experimental examples. In both cases the TICC follows the same general trend as the ICC; as the number of interface DoFs increases both metrics tend towards 1. The advantages of the TICC are that 1) it can be obtained with output-only response measurements, FRFs or a combination thereof, and 2) if FRFs are used, no exctiations are required at the interface. The TICC appears to offer a most robust quantification of interface completeness, with reduced experimental effort over the ICC.</p>
+<p>The experimental example considered in this paper is a relatively simple one. Further verification of the TICC is required on more complex assemblies, in particular using output-only and mixed operational states.</p>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-meggitt2025experimental" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">J. Meggitt and A. Moorhouse, <em>Experimental vibro-acoustics: In situ and blocked force methods for component-based simulation and virtual prototyping</em>. CRC Press, 2025.</div>
+</div>
+<div id="ref-meggitt2020completeness" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">J. Meggitt and A. Moorhouse, <span>“On the completeness of interface descriptions and the consistency of blocked forces obtained in situ,”</span> <em>Mechanical Systems and Signal Processing</em>, vol. 145, p. 106850, 2020.</div>
+</div>
+<div id="ref-HEADacoustics" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline"><span class="nocase">H. acoustics</span>, <span>“HEAD acoustics ArtemiS SUITE 17. Analyze more efficiently, develop smarter.”</span> <a href="[https://www.example.com](https://www.head-acoustics.com/news-events/press-releases/press-details/show/head-acoustics-artemis-suite-17-analyze-more-efficiently-develop-smarter/)" class="uri">[https://www.example.com](https://www.head-acoustics.com/news-events/press-releases/press-details/show/head-acoustics-artemis-suite-17-analyze-more-efficiently-develop-smarter/)</a>, 2026. Available: <a href="[(https://www.head-acoustics.com/news-events/press-releases/press-details/show/head-acoustics-artemis-suite-17-analyze-more-efficiently-develop-smarter/)]">[(https://www.head-acoustics.com/news-events/press-releases/press-details/show/head-acoustics-artemis-suite-17-analyze-more-efficiently-develop-smarter/)]</a></div>
+</div>
+<div id="ref-maia12011whys" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">N. Maia, A. Urgueira, and R. Almeida, <span>“Whys and wherefores of transmissibility,”</span> <em>Vibration Analysis and Control: New Trends and Developments</em>, p. 197, 2011.</div>
+</div>
+<div id="ref-moorhouse2009situ" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">A. Moorhouse, A. Elliott, and T. Evans, <span>“In situ measurement of the blocked force of structure-borne sound sources,”</span> <em>Journal of sound and vibration</em>, vol. 325, no. 4–5, pp. 679–685, 2009.</div>
+</div>
+<div id="ref-wienen2021generalised" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">K. Wienen, M. Sturm, A. Moorhouse, and J. Meggitt, <span>“Generalised round-trip identity—for the determination of structural dynamic properties at locations inaccessible or too distant for direct measurement,”</span> <em>Journal of Sound and Vibration</em>, vol. 511, p. 116325, 2021.</div>
+</div>
+<div id="ref-allemang2003modal" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">R. J. Allemang, <span>“The modal assurance criterion–twenty years of use and abuse,”</span> <em>Sound and vibration</em>, vol. 37, no. 8, pp. 14–23, 2003.</div>
+</div>
+<div id="ref-haeussler2020component" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">M. Haeussler, T. Mueller, E. Pasma, J. Freund, O. Westphal, and T. Voehringer, <span>“Component TPA: Benefit of including rotational degrees of freedom and over-determination,”</span> in <em>Proceedings of the international conference on noise and vibration engineering, leuven, belgium</em>, 2020, pp. 7–9.</div>
+</div>
+<div id="ref-wegerhoff2020bridging" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">M. Wegerhoff, R. Sottek, and H. Brücher, <span>“A bridging technology to combine test and simulation with in-situ TPA,”</span> SAE Technical Paper, 2020.</div>
+</div>
+</div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@inproceedings{meggitt2026,
+  author = {Meggitt, JWR and McGee, R},
+  title = {An Output-Only Interface Completeness Metric Based on
+    Generalized Transmissibility},
+  booktitle = {ISMA 2026},
+  date = {2026},
+  langid = {en},
+  abstract = {Interface completeness is a key requirement for the
+    successful representation of interface dynamics, as required by
+    in-situ blocked force characterization and structural decoupling. To
+    quantify interface completeness an FRF-based metric termed the ICC
+    has been proposed and shown to correlate well with blocked force
+    validations. The main limitation of the ICC is the need to complete
+    an expensive FRF measurement campaign before being able to compute
+    it; in particular the full interface FRF matrix is required. If the
+    chosen representation is then insufficient, additional DoFs must be
+    added and the ICC test repeated. Ideally, one would obtain a metric
+    for the completeness of an interface using only operational
+    measurements, reducing both time and uncertainty. In the present
+    paper we investigate the use of generalized transmissibilities (GTs)
+    to formulate a completeness metric using output-only measurements.
+    By using the constraints present within the definition of GT, we are
+    able to mathematically constrain an interface using only operational
+    response. If complete, the GTs that traverse the interface should be
+    zero. We use this fact to establish a Transmissibility-based ICC
+    (TICC). Through numerical and experimental examples we show that the
+    TICC correlates well with the standard ICC whilst providing a
+    simpler and more robust experimental identification.}
+}
+</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../research/GRVP/Main.html" class="pagination-link" aria-label="Improved force identification using a global-residual interface representation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Improved force identification using a global-residual interface representation</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
