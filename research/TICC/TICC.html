@@ -441,7 +441,7 @@ v_{a_1} \\ v_{a_2} \\ \vdots \\ v_{a_n}
 <p>In this section we present a numerical example to illustrate the proposed TICC. We consider a continuous simply-supported plate, similar to that used in <span><span class="citation" data-cites="meggitt2020completeness"><a href="#ref-meggitt2020completeness" role="doc-biblioref">[2]</a></span></span>, for which we compare the TICC against the FRF-based ICC for different levels of interface discretisation.</p>
 <p>The continuous plate is divided into ‘source’ and ‘receiver’ subsystems by an <em>imaginary</em> interface, as illustrated in <a href="#fig-numsimdiag" class="quarto-xref">Figure&nbsp;2</a>. On the source side we define a set of remote observation DoFs <span class="math inline">\(a\)</span> (red circles) and a set of internal excitation DoFs <span class="math inline">\(i\)</span> (green triangles). On the receiver side we define a set of remote observation points <span class="math inline">\(b\)</span> (blue crosses). Along the interface (dashed line) we define a set of point-like interface DoFs <span class="math inline">\(c\)</span>, which we vary in number to represent different levels of interface completeness.</p>
 <p>The plate dimensions and material properties are: length <span class="math inline">\(L=1\)</span> m, width <span class="math inline">\(W=0.8\)</span> m, thickness <span class="math inline">\(H=0.005\)</span> m, Young’s modulus <span class="math inline">\(E = 200\)</span> GPa, density <span class="math inline">\(\rho = 7000\)</span> and loss factor <span class="math inline">\(\nu=0.05\)</span>. We compute its FRFs using a modal summation approach including the out-of-plane <span class="math inline">\(z\)</span> and <span class="math inline">\(x/y\)</span> rotational DoFs. The number of interface points <span class="math inline">\(c\)</span> is varied between 1 and 15 (i.e.&nbsp;3 and 45 DoFs) to represent different levels of interface completeness.</p>
-<div id="3fe1090a" class="cell" data-execution_count="1">
+<div id="5404a80f" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Some functions to compute plate FRFs and ICC.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -542,7 +542,7 @@ v_{a_1} \\ v_{a_2} \\ \vdots \\ v_{a_n}
 <span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Yout</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fbb7d4dd" class="cell" data-execution_count="2">
+<div id="f9b9ec61" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code: Set plate properties and plot diagram of numerical example.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># %% Material properties</span></span>
@@ -597,7 +597,7 @@ Figure&nbsp;2: Layout of numerical plate example. Green triangles are internal e
 </figure>
 </div>
 <p>Using the remote source (<span class="math inline">\(a\)</span>), interface (<span class="math inline">\(c\)</span>), and remote receiver (<span class="math inline">\(b\)</span>) DoFs defined above, we compute the FRF matrix of the full plate system and from this extract the direct transfer FRF matrix <span class="math inline">\(\mathbf{Y}_{Cba}\)</span>, alongside <span class="math inline">\(\mathbf{Y}_{Cbc_i}\)</span>, <span class="math inline">\(\mathbf{Y}_{Cc_ic_i}\)</span> and <span class="math inline">\(\mathbf{Y}_{Cc_ia}\)</span> which are used to reconstruct <span class="math inline">\(\mathbf{Y}_{Cba}^{(c_i)}\)</span> and compute the ICC. The result for different levels of interface discretisation (i.e.&nbsp;different numbers of interface points) is shown in <a href="#fig-numsimicc" class="quarto-xref">Figure&nbsp;3</a>. As expected, we see that as the number of interface DoFs increases, the ICC approaches 1, indicating a more complete interface representation.</p>
-<div id="0b1b330a" class="cell" data-execution_count="3">
+<div id="8f4e7ea0" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code: Compute ICC and TICC for different levels of interface completeness.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># %% Compute direct and round trip FRF matrices and ICCs for different</span></span>
@@ -651,7 +651,7 @@ Figure&nbsp;2: Layout of numerical plate example. Green triangles are internal e
 <span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    ind <span class="op">=</span> ind <span class="op">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="e299b3e1" class="cell" data-execution_count="4">
+<div id="ecddd341" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code: Plot ICC result</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>
@@ -680,7 +680,7 @@ Figure&nbsp;3: Results of ICC for different levels of interface discretisation
 </figure>
 </div>
 <p>To avoid measuring a full set of FRFs, particularly the interface FRF matrix <span class="math inline">\(\mathbf{Y}_{Ccc}\)</span>, the TICC instead relies on the blocking constraints present in the definition of GT when computed using the response measurements at the interface. This blocking effect can be seen by examining the change in a transmissibility between <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> as a different number of interface DoFs are included in <span class="math inline">\(c\)</span>, as illustrated in <a href="#fig-numsimtran" class="quarto-xref">Figure&nbsp;4</a>. We see a general descrease in the transmissibility magnitude as more interface DoFs are included, indicating the blocking of transmission paths across the interface.</p>
-<div id="13433350" class="cell" data-execution_count="5">
+<div id="9d6d1264" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code: Plot example transmissibilities</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>
@@ -710,7 +710,7 @@ Figure&nbsp;4: Example transmissibilities obtained from different levels of inte
 </figure>
 </div>
 <p>The blocking effect is more apparent when considering the TICC metric, as shown in <a href="#fig-numsimticc" class="quarto-xref">Figure&nbsp;5</a>. As with the ICC, we see that as the level of interface discretisation is increased, the TICC tends to a value of 1, indicating a complete interface. It should be noted that whilst the ICC and TICC follow the same general trend, they quantify completeness in different ways, and are therefore not expected to give identical results.</p>
-<div id="80bdd105" class="cell" data-execution_count="6">
+<div id="099f935f" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code: Plot TICC result</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>
@@ -780,7 +780,7 @@ Figure&nbsp;6: Photo of experimental assembly used to compare the ICC and TICC.
 </div>
 <p>Using the collected FRF data we compute the ICC and TICC for three different interface representations, including: <em>all</em> DoFs, <em>translational-only</em> DoFs (<span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, <span class="math inline">\(z\)</span>), and <em>translational+rotational</em> DoFs (<span class="math inline">\(z\)</span>, <span class="math inline">\(\alpha\)</span>, and <span class="math inline">\(\beta\)</span>).</p>
 <p>To compute the ICC we first reconstruct the FRF <span class="math inline">\(\mathbf{Y}_{Cba}^{(c_i)} = \mathbf{Y}_{Cbc_i}\mathbf{Y}_{Cc_ic_i}^{-1}\mathbf{Y}_{Cc_ia}\)</span>, which for a complete interface should yield exactly the transfer FRF <span class="math inline">\(\mathbf{Y}_{Cba}\)</span>. Shown in <a href="#fig-expobval" class="quarto-xref">Figure&nbsp;7</a> is an example of this reconstruction for each of the considered interface representations. We see that for the particular excitation and response positions chosen, <em>all</em> DoFs yields an FRF in close visual agreement with the direct measurement. Also in close agreement is that obtained when using <em>tran+rot</em> DoFs. In contrast, using the <em>tran-only</em> representation we see some notable deviations in the mid-high frequencies. At low frequencies however, we see that the <em>tran-only</em> DoFs do reasonably well, yielding an FRF with significantly less noise; this is on account of omitting the rotational DoFs which are known to have a greater sensitity to noise.</p>
-<div id="8397cb56" class="cell" data-execution_count="7">
+<div id="53eebed9" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code: Compute ICC and TICC for experimental example.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> scipy <span class="im">as</span> sp</span>
@@ -940,7 +940,7 @@ Figure&nbsp;6: Photo of experimental assembly used to compare the ICC and TICC.
 <span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a>TICC_zαβ <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> np.linalg.norm(Tba, axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>),<span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (np.linalg.norm(Tba, axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>),<span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> np.linalg.norm(Tba_, axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="bu">ord</span><span class="op">=</span><span class="st">'fro'</span>)<span class="op">**</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="44e19a91" class="cell" data-execution_count="8">
+<div id="3e427e48" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code: Plot example FRF reconstructions</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>n,m <span class="op">=</span> <span class="dv">2</span>,<span class="dv">1</span></span>
@@ -971,7 +971,7 @@ Figure&nbsp;7: Example FRF reconstructions (as used by the ICC) obtained using d
 </div>
 <p>The results in <a href="#fig-expobval" class="quarto-xref">Figure&nbsp;7</a> show just one FRF of the <span class="math inline">\(11\times 16\)</span> FRF matrix <span class="math inline">\(\mathbf{Y}_{Cba}^{(c_i)}\)</span>. The ICC provides a single value comparison of all reconstructed FRFs together. We plot the computed ICC for each interface representation in <a href="#fig-expicc" class="quarto-xref">Figure&nbsp;8</a>. As expected, we see that in the mid-high frequency including <em>all</em> DoFs yields the highest level of completeness, followed by the <em>tran+rot</em> representation which drops off at higher frequencies. The <em>tran-only</em> DoFs perform poorly across the entire frequency range, though still perform best at low frequencies.</p>
 <p>It should be noted that at low frequencies, the low ICC is not a result of incompleteness, rather the influence of noise on the measured FRFs.</p>
-<div id="ceb6577a" class="cell" data-execution_count="9">
+<div id="9d5b0ae7" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code: Plot experimental ICC</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>
@@ -999,7 +999,7 @@ Figure&nbsp;8: ICC of experimental case study using different interface represen
 </div>
 <p>Shown in <a href="#fig-expticc" class="quarto-xref">Figure&nbsp;9</a> are the TICCs for each of the representations used above. Note that in this example, to enable fair comparison with the ICC, the TICCs are obtained using FRF-based measurements of the GT, as opposed to operational responses.</p>
 <p>The results of the TICC largely follow the that of the ICC, as expected given that they are fundementally based on the same blocking constaints. Over the mid frequency range the <em>all</em> and <em>tran+rot</em> representations are in good agreement and indicate high level of completeness. At higher frequencies we see the <em>tran+rot</em> TICC begin to fall off, indicating an imporant contribution of the neglected in-plane/rotational <span class="math inline">\(z\)</span> DoFs over this range. Like the ICC, the <em>tran-only</em> representation performs poorly over the entire frequency range. Overall, comparing <a href="#fig-expicc" class="quarto-xref">Figure&nbsp;8</a> and <a href="#fig-expticc" class="quarto-xref">Figure&nbsp;9</a> we see strong similarities between the two metrics.</p>
-<div id="606ab503" class="cell" data-execution_count="10">
+<div id="71557f5e" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code: Plot experimental TICC</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>

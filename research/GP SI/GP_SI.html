@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-11-16">
+<meta name="dcterms.date" content="2026-11-18">
 <meta name="keywords" content="Structural intensity, Gaussian process regression, Uncertainty propagation">
 
 <title>A probabilistic estimation of structural intensity in thin-plates using Gaussian process regression – Joshua Meggitt</title>
@@ -337,7 +337,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 16, 2026</p>
+      <p class="date">November 18, 2026</p>
     </div>
   </div>
   
@@ -626,7 +626,7 @@ Figure&nbsp;4: Example of gradient estimation using GP applied to a noise-free F
 <p>If the form of a system’s governing differential equation is known it may be possible to derive a corresponding covariance function which can be used directly as the GP kernel. As an example relevant to plate dynamics, it is known that for an infinite plate subject to a diffuse wave field, the covariance function reduces to <span class="math inline">\(J_0(\square)\)</span>, a Bessel function of zeroth order <span><span class="citation" data-cites="cook1955measurement"><a href="#ref-cook1955measurement" role="doc-biblioref">[37]</a></span></span>, <span id="eq-bessel"><span class="math display">\[
 k(\vec{x},\vec{x}') = J_0\left( k \|\vec{x}-\vec{x}'\|_2\right)
 \tag{18}\]</span></span> where <span class="math inline">\(k\)</span> is the structural wave number and <span class="math inline">\(\|\vec{x}-\vec{x}'\|_2\)</span> is the Euclidan distance between spatial coordinates <span class="math inline">\(\vec{x}\)</span> and <span class="math inline">\(\vec{x}'\)</span>. Note that owing to the diffuse field assumption, this is a stationary covariance, i.e.&nbsp;it is invariant to a translation in <span class="math inline">\(x_1\)</span> or <span class="math inline">\(x_2\)</span>. Shown in <a href="#fig-Bessel" class="quarto-xref">Figure&nbsp;5</a> are some examples of the above covariance function. Compared to the standard squared exponential we see that the Bessel function not only decays less rapidly, but is also ossiliatory in nature.</p>
-<div id="a1b064d9" class="cell" data-execution_count="1">
+<div id="fe0248b1" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code: Bessel function of zero order for different wavenumbers.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np  </span>
@@ -757,7 +757,7 @@ z = a+ib \rightarrow Z = \left(\begin{array}{cc}a &amp; -b \\ b &amp; a \end{arr
 <h1 data-number="3"><span class="header-section-number">3</span> Numerical example</h1>
 <p>In this section we illustrate the proposed GP-based SI estimation on a numerical FE plate example. We use the same reference case as presented in <span><span class="citation" data-cites="meteyer2024structural"><a href="#ref-meteyer2024structural" role="doc-biblioref">[15]</a></span></span>, comprising a point loaded aluminum plate with a pinned boundary condition. The plate has dimensions: <span class="math inline">\(L_x = 0.48\)</span> m, <span class="math inline">\(L_y = 0.42\)</span> m with thickness <span class="math inline">\(h=00039\)</span> m. Its material properties are: Young’s modulus <span class="math inline">\(E = 70(1+i\eta)\)</span> GPa, structural loss factor <span class="math inline">\(\eta=4\times 10^{-3}\)</span>, Poison’s ratio <span class="math inline">\(\nu = 0.33\)</span> and density <span class="math inline">\(\rho = 2720\)</span> kg/m<span class="math inline">\(^3\)</span>. The plate is excited at its center by a unit point load with a frequency of 1313 Hz. To develop some more interesting features in the SI field, we add a viscous dashpot with damping coefficient <span class="math inline">\(c=100\)</span> Ns/m at coordinates <span class="math inline">\([L_x/8, \, L_y/3]\)</span>. The plate response is computed using the open source FE package FEniCsx <span><span class="citation" data-cites="baratta2023dolfinx"><a href="#ref-baratta2023dolfinx" role="doc-biblioref">[39]</a></span></span>.</p>
 <p>Shown in <a href="#fig-numSim_displacement" class="quarto-xref">Figure&nbsp;6</a> are the real and imaginary parts of the resulting (normalised) displacement field. The earlier illustrative example in <a href="#fig-SI_2" class="quarto-xref">Figure&nbsp;2 (b)</a> shows the corresponding SI field, in which we can clearly see the source and sink characteristics of the point force and viscous dashpot, respectively. To train the GP, we select a subset of the FE nodes, as illustrated in <a href="#fig-numSim_measDoFs" class="quarto-xref">Figure&nbsp;7</a>, and add a small amount of noise (<span class="math inline">\(\sigma_n^2 = 1\times 10^{-4}\)</span>) to both real and imaginary parts to better simulate a measurement scenario.</p>
-<div id="c8e8a233" class="cell" data-execution_count="2">
+<div id="2481ff2e" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code: Import packages.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pyvista <span class="im">as</span> pv</span>
@@ -775,7 +775,7 @@ z = a+ib \rightarrow Z = \left(\begin{array}{cc}a &amp; -b \\ b &amp; a \end{arr
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>jax.config.update(<span class="st">'jax_enable_x64'</span>, <span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="024dc574" class="cell" data-execution_count="3">
+<div id="e1e54f0a" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code: Import data and select measurement DoFs</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pkl_file <span class="op">=</span> <span class="bu">open</span>(<span class="st">'dataPlate_2.pkl'</span>, <span class="st">'rb'</span>)</span>
@@ -882,7 +882,7 @@ z = a+ib \rightarrow Z = \left(\begin{array}{cc}a &amp; -b \\ b &amp; a \end{arr
 </div>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-numSim_displacement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/numSim_displacement.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/numSim_displacement.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-numSim_displacement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: Real (left) and imaginary (right) parts of the FE plate displacement field.
@@ -890,13 +890,13 @@ Figure&nbsp;6: Real (left) and imaginary (right) parts of the FE plate displacem
 </figure>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-numSim_measDoFs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/numSim_measDoFs.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/numSim_measDoFs.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-numSim_measDoFs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: Illustration of FE nodes and selected ‘measurement’ points (red) for GP training.
 </figcaption>
 </figure>
-<div id="51bc208a" class="cell" data-execution_count="4">
+<div id="1f9a39c7" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code: Define main functions.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> SE_jax(X1, X2, length_scale<span class="op">=</span><span class="dv">1</span>, σf2<span class="op">=</span><span class="dv">1</span>, σn2 <span class="op">=</span> <span class="st">'None'</span>, diagOnly <span class="op">=</span> <span class="va">False</span>):</span>
@@ -964,7 +964,7 @@ Figure&nbsp;7: Illustration of FE nodes and selected ‘measurement’ points (r
 <span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="op">-</span>lml, np.array([<span class="op">-</span>J1, <span class="op">-</span>J2, <span class="op">-</span>J3]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="3dedf82f" class="cell" data-execution_count="5">
+<div id="c832bf60" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code: Train GP</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Set bounds for hyperparameters and initial values for optimisation:</span></span>
@@ -1176,7 +1176,7 @@ Table&nbsp;1: Identified hyperparameters for real and imaginary GP displacement 
 <p>Shown in <a href="#fig-translationalgp_real" class="quarto-xref">Figure&nbsp;8</a> and <a href="#fig-translationalgp_imag" class="quarto-xref">Figure&nbsp;9</a> are the real and imaginary displacement fields from the FE model, alongside the mean and variance estimates from the corresponding GP models using the identified hyperparameters in <a href="#tbl-hyperparameters" class="quarto-xref">Table&nbsp;1</a>. Note that the GP model interpolates over the full FE mesh, though it was trained from the reduced set of DoFs in <a href="#fig-numSim_measDoFs" class="quarto-xref">Figure&nbsp;7</a>. Visually we can see that the GP mean estimates capture the key features of the FE solution. On close inspection, specifically around the plate center where the point force is applied, we see that the GP fails to capture the fine detail/high curvature of the response field. As will be discussed in <a href="#sec-piecewiseGP" class="quarto-xref">Section&nbsp;3.1</a>, this a consequence of the stationary SE covaraince function used in this example. To provide a quantative measure of agreement between the FE and GP interpolated dispalcement fields, we compute the MAC. For the real displacement field, we obtain a MAC of 0.9995, and for the imaginary field we obtain a MAC of 0.9996. These values indicate a very good agreement between the FE and GP models, especially considering the reduced number of training points used.</p>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-translationalgp_real-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/translationalgp_real.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/translationalgp_real.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-translationalgp_real-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;8: Real displacement fields from FE model (left), GP model’s mean (middle) and log-variance estimate (right).
@@ -1184,7 +1184,7 @@ Figure&nbsp;8: Real displacement fields from FE model (left), GP model’s mean 
 </figure>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-translationalgp_imag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/translationalgp_imag.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/translationalgp_imag.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-translationalgp_imag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;9: Imaginary displacement fields from FE model (left), GP model’s mean (middle) and log-variance estimate (right).
@@ -1192,7 +1192,7 @@ Figure&nbsp;9: Imaginary displacement fields from FE model (left), GP model’s 
 </figure>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-GPerror_t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/GPerror_t.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/GPerror_t.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-GPerror_t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;10: Error in GP reconstruction for real (left) and imaginary (right) translational displacement.
@@ -1201,7 +1201,7 @@ Figure&nbsp;10: Error in GP reconstruction for real (left) and imaginary (right)
 <p>Also shown on the right side of <a href="#fig-translationalgp_real" class="quarto-xref">Figure&nbsp;8</a> and <a href="#fig-translationalgp_imag" class="quarto-xref">Figure&nbsp;9</a> are the GP estimates of the displacement variance, plotted as <span class="math inline">\(10 \log_{10} \sigma_n^2\)</span> for clarity. It can be seen that the variance increases signifcantly around the perimiter of the plate, with the largest values occuring in the corners. This is an expected result as these are the regions with the fewest surrounding data points, and hence have increased uncertainty.</p>
 <p>Shown in <a href="#fig-GPerror_t" class="quarto-xref">Figure&nbsp;10</a> are the absolute errors between the FE and GP reconstruction for the real and imaginary parts of the translational displacement. For the real part we see the largest error at the plate centre where the external force is applied. For the imaginary part, it is around the location of the added dashpot. These errors suggest that the around these regions the covariance function is not able to capture the fine detail of the FE solution; this is because the hyperparameters are learnt from data across the entire plate, the majority of which is smoothly varying and well reconstructed. Importantly, we see that this error is not reflected in the corresponding variance estimates in <a href="#fig-translationalgp_real" class="quarto-xref">Figure&nbsp;8</a> and <a href="#fig-translationalgp_imag" class="quarto-xref">Figure&nbsp;9</a>. This is because the variance estimates only capture the uncertainty due to the distance from training points (i.e.&nbsp;epistemic uncertainty due to a lack of knowledge), and not the local deviation from the measured data (i.e.&nbsp;aleatory uncertainty) or the model misfit due to poor choice of covariance function. This highlights the importance of selecting an appropriate covariance function for accurate GP reconstruction. We will return to this point in <a href="#sec-piecewiseGP" class="quarto-xref">Section&nbsp;3.1</a>, where we adopt a ‘<em>Mixture of Experts</em>’ (MoE) approach to better capture local detail.</p>
 <p>Having trained an optimal pair of GPs for the real and imaginary displacement fields, we now use the theory outlined in <a href="#sec-gradientEstimation" class="quarto-xref">Section&nbsp;2.2.2</a> to compute the necessary derivatives for SI estimation. To validate this step, we compare the first-order derivatives of both real and imaginary parts to the rotational displacements obtained directly from the FE solution. The results are presented in <a href="#fig-rotationalgp_x_real" class="quarto-xref">Figure&nbsp;11</a> - <a href="#fig-rotationalgp_y_imag" class="quarto-xref">14</a>. In each figure, the left most plot shows the rotational displacement from the FE solution, the middle plot shows the mean of the GP derivative, and the right most plot shows the estimated GP log-variance.</p>
-<div id="f8bb52ab" class="cell" data-execution_count="6">
+<div id="f0bde8a6" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code: Compute gradients of covariance function for GP mean using automatic differentiation.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>dx_mean_r, dx_mean_i <span class="op">=</span> np.zeros(X_test.shape[<span class="dv">0</span>]), np.zeros(X_test.shape[<span class="dv">0</span>])</span>
@@ -1548,7 +1548,7 @@ Figure&nbsp;10: Error in GP reconstruction for real (left) and imaginary (right)
 </div>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rotationalgp_x_real-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/rotationalgp_x_real.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/rotationalgp_x_real.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rotationalgp_x_real-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;11: Real part of the rotational x displacement field obtained from the FE model (left) and the GP mean (middle) and log-variance (right) estimates using the optimised hyperparameters.
@@ -1556,7 +1556,7 @@ Figure&nbsp;11: Real part of the rotational x displacement field obtained from t
 </figure>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rotationalgp_y_real-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/rotationalgp_y_real.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/rotationalgp_y_real.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rotationalgp_y_real-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;12: Real part of the rotational y displacement field obtained from the FE model (left) and the GP mean (middle) and log-variance (right) estimates using the optimised hyperparameters.
@@ -1565,7 +1565,7 @@ Figure&nbsp;12: Real part of the rotational y displacement field obtained from t
 <div id="fig-rotationalgp_x_imag" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rotationalgp_x_imag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/rotationalgp_x_imag.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/rotationalgp_x_imag.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rotationalgp_x_imag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;13: Imaginary part of the rotational x displacement field obtained from the FE model (left) and the GP mean (middle) and log-variance (right) estimates using the optimised hyperparameters.
@@ -1574,7 +1574,7 @@ Figure&nbsp;13: Imaginary part of the rotational x displacement field obtained f
 </div>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rotationalgp_y_imag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/rotationalgp_y_imag.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/rotationalgp_y_imag.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rotationalgp_y_imag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;14: Imaginary part of the rotational y displacement field obtained from the FE model (left) and the GP mean (middle) and log-variance (right) estimates using the optimised hyperparameters.
@@ -1582,7 +1582,7 @@ Figure&nbsp;14: Imaginary part of the rotational y displacement field obtained f
 </figure>
 <p>As for the translational displacement, we see good visual agreement. Computing the MAC for each case we obtain the following: Real <span class="math inline">\(\theta_x\)</span> MAC: 0.9967, Imaginary <span class="math inline">\(\theta_x\)</span> MAC: 0.9979, Real <span class="math inline">\(\theta_y\)</span> MAC: 0.9983, Imaginary <span class="math inline">\(\theta_y\)</span> MAC: 0.9984. These values remain very high, though have dropped sligntly compared to the previous translational MAC values. This is an expected result, as the gradients are more sensitive to local variations in the field, and hence more difficult to capture with a coarse training set. Note that we omit results for the higher order derivatives as we have no means for verifying them.</p>
 <p>Recombining the outputs of the real and imaginary GPs, including higher order derivatives not presented above, we compute the SI as per <a href="#eq-SI1" class="quarto-xref">Equation&nbsp;4</a> and <a href="#eq-SI2" class="quarto-xref">5</a>. The result is shown in <a href="#fig-GPstructural_intensity" class="quarto-xref">Figure&nbsp;15</a>. Comparison against <a href="#fig-SI_2" class="quarto-xref">Figure&nbsp;2 (b)</a> shows good agreement in the overall pattern of the intensity field. Note that FE-based SI in <a href="#fig-SI_2" class="quarto-xref">Figure&nbsp;2 (b)</a> is lower in resolution as its computation required projection onto a lower order FE mesh, and hence fewer nodes are available for plotting. Closer inspection of the GP-SI reveals that whilst the source and sink are present, the surrounding intensity magnitudes are much lower than in <a href="#fig-SI_2" class="quarto-xref">Figure&nbsp;2 (b)</a>. This is a result of the stationary SE kernel not permitting local decreases in length-scale, and the hyperparameter training being dominated by the data away from these regions. To remedy this issue we will explore the use of a peicewise-constant ‘Mixture of Experts’ strategy, whereby secondary GP is trained using a locally refined set of measurement points so to learn a more appropriate set of hyperparameters (particularly length scale) which better capture local variations in the field <span><span class="citation" data-cites="kim2005analyzing"><a href="#ref-kim2005analyzing" role="doc-biblioref">[40]</a></span></span> <span><span class="citation" data-cites="zhang2020treed"><a href="#ref-zhang2020treed" role="doc-biblioref">[41]</a></span></span>. If the intention is to identify dominant transmission paths, rather than quantatively accurate SI values at source/sink locations, then the current GP-SI may be sufficient.</p>
-<div id="8668267b" class="cell" data-execution_count="7">
+<div id="1d1ae515" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code: Compute GP structural intensity</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>norm_r <span class="op">=</span> np.<span class="bu">max</span>(np.real(data1[<span class="st">"ut"</span>]))</span>
@@ -1637,7 +1637,7 @@ Figure&nbsp;14: Imaginary part of the rotational y displacement field obtained f
 <span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>plt.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="4ae56c08" class="cell" data-execution_count="8">
+<div id="7cbc273d" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code: Compute total variance of GP-SI using LPU</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> c2r(x): <span class="co"># Convert complex scalar into real matrix</span></span>
@@ -1711,7 +1711,7 @@ Figure&nbsp;15: GP estimation of structural intensity; color indicates intensity
 </figure>
 </div>
 <p>Also shown in <a href="#fig-GPstructural_intensity" class="quarto-xref">Figure&nbsp;15</a> is a contour map representing the total log-variance (esitmated as per <a href="#sec-SIuncertainty" class="quarto-xref">Section&nbsp;2.3.1</a>) of the SI field, where darker regions indicate higher uncertainty. As expected we see that the uncertainty is generally highest around the perimeter of the plate, where the GP has fewer training points to condition on. The variation in uncertainty around the perimeter is a result of the various Jacobian terms in the LPU, which lead to different contributions to the total variance at different locations. Within the plate, we see some correlation between the regions of low intensity and low uncertainty. To verify the accuracy of the LPU variance estimation, we compare against a Monte-Carlo (MC) simulation in <a href="#fig-GPstructural_intensity_Var" class="quarto-xref">Figure&nbsp;16</a>. Simulated using the same input covariance matrix, we see that the MC simulation and LPU estimation are in good agreement, though the latter is computed in a fraction of the time of the MC.</p>
-<div id="ac7ad815" class="cell" data-execution_count="9">
+<div id="c4bd773a" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code: Compute total variance of GP-SI using Monte-Carlo simulation</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>I_tv <span class="op">=</span> np.zeros(X_test.shape[<span class="dv">0</span>])</span>
@@ -1794,7 +1794,7 @@ Figure&nbsp;16: Comparison of total log-variance computed by Monte-Carlo simulat
 <h2 data-number="3.1" class="anchored" data-anchor-id="sec-piecewiseGP"><span class="header-section-number">3.1</span> Mixture of experts for local refinement</h2>
 <p>As a result of the low resolution training data and stationary covariance kernel, the previous GP, whilst capturing the global intensity patterns, did not accurately capture the local intensity around the source and sink. This was largely on account of the covariance function being stationary, thus assuming that the same length scale (also function and signal variance) applies over the whole plate; close to the source and sink increased field curvatures are present, which are not captured by the resulting GP. To resolve this issue we could implement an alternative, perhaps non-stationary, covariance function. Here, we instead opt for a ‘<em>mixture of experts</em>’ (MoE) <span><span class="citation" data-cites="williams2006gaussian"><a href="#ref-williams2006gaussian" role="doc-biblioref">[27]</a></span></span> approach whereby multiple GPs are trained using different data sets, each learning their own set of hyperparameters, the predictions of which are combined based on some selection criteria.</p>
 <p>We train secondary <em>local</em> GP based on the refined measurement grid illustrated in <a href="#fig-numSim_measDoFs2" class="quarto-xref">Figure&nbsp;17</a>. Shown in <a href="#fig-localGPtranslationMeanVar" class="quarto-xref">Figure&nbsp;18</a> are the real (left) and imaginary (middle) parts of the displacement predicted by the local GP over the entire plate. The colored part of each mesh represents the subdomain that isused in the GP training. It can be seen that over this local region the fine detail has been resolved; the learnt length scales have reduced from <span class="math inline">\(\approx 0.06\)</span> (for the full plate) to <span class="math inline">\(\approx 0.04\)</span> for the local GP. As expected, outside of this region, the prediction accuracy quickly deteroiates as we move away from the training data. This is further illustrated by the log-variance plot also shown in <a href="#fig-localGPtranslationMeanVar" class="quarto-xref">Figure&nbsp;18</a> (right).</p>
-<div id="f5f714bb" class="cell" data-execution_count="10">
+<div id="4045e903" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code: Increase measurement density around source and sink regions</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
@@ -1845,13 +1845,13 @@ Figure&nbsp;16: Comparison of total log-variance computed by Monte-Carlo simulat
 </div>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-numSim_measDoFs2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/numSim_measDoFs2.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/numSim_measDoFs2.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-numSim_measDoFs2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;17: Illustration of the refined measurement grid (red marks) used to train the local GP.
 </figcaption>
 </figure>
-<div id="f04ac47e" class="cell" data-execution_count="11">
+<div id="0e588677" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code: define plate_GP function</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plate_GP(X_train, y_r_train, y_i_train, X_test):</span>
@@ -2113,7 +2113,7 @@ Figure&nbsp;17: Illustration of the refined measurement grid (red marks) used to
 <span id="cb11-257"><a href="#cb11-257" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> mean, dx_mean, dy_mean, dxdx_mean, dydy_mean, dxdy_mean, dxdxdx_mean, dydydy_mean, dxdydy_mean, dydxdx_mean, std, dx_K, dy_K, ddx_K, ddy_K, dxdy_K, dddx_K, dddy_K, ddxdy_K, ddydx_K, l_ropt, σf2_ropt, σn2_ropt, l_iopt, σf2_iopt, σn2_iopt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="6ba552b7" class="cell" data-execution_count="12">
+<div id="e6ad4014" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code: Train local GP</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>mean_, dx_mean_, dy_mean_, dxdx_mean_, dydy_mean_, dxdy_mean_, dxdxdx_mean_, dydydy_mean_, dxdydy_mean_, dydxdx_mean_, std_, dx_K_, dy_K_, ddx_K_, ddy_K_, dxdy_K_, dddx_K_, dddy_K_, ddxdy_K_, ddydx_K_, l_ropt_, σf2_ropt_, σn2_ropt_, l_iopt_, σf2_iopt_, σn2_iopt_ <span class="op">=</span> plate_GP(X_train, y_r_train, y_i_train, X_test)</span>
@@ -2172,14 +2172,14 @@ Figure&nbsp;17: Illustration of the refined measurement grid (red marks) used to
 </div>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-localGPtranslationMeanVar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/localGPtranslationMeanVar.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/localGPtranslationMeanVar.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-localGPtranslationMeanVar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;18: Local GP reconstruction of the real (left) and imaginary (middle) translational displacement field using optimised hyperparameters with corresponding total log-variance (right).
 </figcaption>
 </figure>
 <p>To compute the SI over the entire domain, we select between the ‘global’, and ‘local’ GPs based on their predictive variance of the displacement (specifically the total variance of both real and imaginary parts). Shown in <a href="#fig-localGPtranslationMeanVar" class="quarto-xref">Figure&nbsp;18</a> alongside the locally refined log-variance (coloured mesh) is the log-variance of the global GP (uncoloured mesh); where the local GP variance is less than that of the global GP, we use the local GP for the SI esimtation. Else, we use the global GP.</p>
-<div id="0e06a0f6" class="cell" data-execution_count="13">
+<div id="ba5759e8" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code: Select GP model based on total variance at prediction point and compute SI</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Hybrid means:</span></span>
@@ -2323,7 +2323,7 @@ Figure&nbsp;20: Photos of experimental set-up. An acrylic plate suspended vertic
 </figure>
 </div>
 <p>For each scenario we use a scanning Laser Doppler Vibrometer (LDV, Polytec PSV500) to measure the spatial velocity field due to each respective excitation source, as shown in <a href="#fig-scanningPhoto1" class="quarto-xref">Figure&nbsp;20 (a)</a>. Specifically, we measure the complex amplitudes (i.e.&nbsp;Fourier spectra) of the velocity field at each point. The scanning grids differ slightly for each scenario, the with minimium grid density being <span class="math inline">\(61 \times 75\)</span> (corresponding to a total of 4575 individual scan points). To act as a constant phase reference, a fixed LDV (Polytec VibroGo) is used. For each scan point, 8 time windows are taken, from which an average complex spectra is produced with frequency resolution of 1 Hz. The scan time for each configuration was approximately 12 hours.</p>
-<div id="a21f6db8" class="cell" data-execution_count="14">
+<div id="5afbe840" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Define GPlate class for GP conditioning, training and SI esimtation. Check using previous numerical example.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -3011,7 +3011,7 @@ Figure&nbsp;20: Photos of experimental set-up. An acrylic plate suspended vertic
 <p>We begin with the shaker-driven scenarios for which the expected SI pattern is known; for a single shaker configuration we should see dominant omni-directional behaviour around the source, whilst for the dual shaker configuration we would expect to see dominant dipole behvaiour.</p>
 <p>For the single shaker configuration, only one shaker is attached to the plate. For the dual shaker configuration, the shakers are seperated by 3 cm and driven using the same signal whilst wired in anti-phase, thus ensuring dipole-like behaviour.</p>
 <p>Shown in <a href="#fig-measuredShakerAvgH1" class="quarto-xref">Figure&nbsp;21</a> are the spatially averaged velocity responses (specifically, the averaged magnitude of the complex Fourier spectra) for the single and dual shaker configurations. In <a href="#fig-measuredShakerAvgH1" class="quarto-xref">Figure&nbsp;21</a> we mark three frequencies that are selected for subsequent analysis; these are 480, 2070 and 4800 Hz.</p>
-<div id="91fbe18a" class="cell" data-execution_count="15">
+<div id="bfcf5f53" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Load LDV data and export to pickle file.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pyuff </span>
@@ -3241,7 +3241,7 @@ Figure&nbsp;20: Photos of experimental set-up. An acrylic plate suspended vertic
 <span id="cb15-225"><a href="#cb15-225" aria-hidden="true" tabindex="-1"></a><span class="co"># print('Beam saved.')</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="4307b5e9" class="cell" data-execution_count="16">
+<div id="0f050032" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Plot averaged H1 and velocity field for single and dual shaker arrangements.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -3397,7 +3397,7 @@ Figure&nbsp;21: Spatially averaged velocity response for single and dual shaker 
 <p>From <a href="#fig-measuredShaker_f0" class="quarto-xref">Figure&nbsp;22</a>, <a href="#fig-measuredShaker_f1" class="quarto-xref">23</a> and <a href="#fig-measuredShaker_f2" class="quarto-xref">24</a> we can make a few notable observations. Firstly, in the low frequency range, we see that the plate is heavily dominated by its modal response, and there is little to distinguish the single and dual shaker fields. In the mid frequency range the source characteristics begin to emerge, with the monopole and dipole behaviours becoming apparent, though the modal behaviour of the plate is still contributing signifcantly. In the high frequency range, the source behaviour is clear; the single shaker radiates omni-directionally whilst the dual shaker configuration radiates strongly only in the line with the shaker’s arrangement, i.e.&nbsp;as a dipole. In this frequency range, the effect of damping is such that the system begins to act as an ‘infinite’ plate giving rise to more ‘wave-like’ characteristics with reduced modal behaviour. Secondly, on close inspection we see that the response fields are not completely smooth. This is to be expected as a noise signal was used to excite the plate, but with only 8 averages taken; sufficient convergence of the response spectra is not achieved. Such noise effects would be problematic for conventional finite-difference based derivative estimations, which serve to amplify additive measurement noise.</p>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-measuredShaker_f0-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/measuredShaker_f0.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/measuredShaker_f0.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-measuredShaker_f0-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;22: Measured velocity field for single (left) and dual (right) shaker arrangements at 470 Hz.
@@ -3405,7 +3405,7 @@ Figure&nbsp;22: Measured velocity field for single (left) and dual (right) shake
 </figure>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-measuredShaker_f1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/measuredShaker_f1.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/measuredShaker_f1.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-measuredShaker_f1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;23: Measured velocity field for single (left) and dual (right) shaker arrangements at 2035 Hz.
@@ -3413,13 +3413,13 @@ Figure&nbsp;23: Measured velocity field for single (left) and dual (right) shake
 </figure>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-measuredShaker_f2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/measuredShaker_f2.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/measuredShaker_f2.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-measuredShaker_f2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;24: Measured velocity field for single (left) and dual (right) shaker arrangements at 4800 Hz.
 </figcaption>
 </figure>
-<div id="2399b806" class="cell" data-execution_count="17">
+<div id="89485282" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Compute SI for single shaker config.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>plotStyle <span class="op">=</span> <span class="dv">1</span></span>
@@ -3577,7 +3577,7 @@ Figure&nbsp;24: Measured velocity field for single (left) and dual (right) shake
 <p>Shown in <a href="#fig-singleShaker_realGP_f012" class="quarto-xref">Figure&nbsp;25</a> are the corresponding GP reconstructions for the single shaker configuration. We see good visual agreement with the measured fields, with the GP estimates providing a smoothed interpolation. Shown in <a href="#fig-singleShakerSI" class="quarto-xref">Figure&nbsp;26</a> are the corresponding SI estimates for each frequency. Note that here we plot the SI field on a logrithmic color scale with fixed vector magnitudes to help better visualise the experimental data.</p>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-singleShaker_realGP_f012-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/singleShaker_realGP_f012.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/singleShaker_realGP_f012.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-singleShaker_realGP_f012-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;25: GP reconstruction of real velocity field for single shaker at each selected frequency: 480 (left), 2070 (middle) and 4800 (right) Hz. GP reconstruction is made over a denser <span class="math inline">\(100\times 100\)</span> grid.
@@ -3631,7 +3631,7 @@ Figure&nbsp;26: GP-SI fields at selected frequencies (480, 2070 and 4800 Hz) for
 </figure>
 </div>
 <p>The SI fields general mirror the characteristics of their respective velocity fields. At low frequencies the SI field shows no obvious source region, and is large dominated by vortex-like features, reflecting the strong modal behaviour of the plate. It should be noted that the source region would become more apparent if the field vorticity were removed <span><span class="citation" data-cites="meteyer2024structural"><a href="#ref-meteyer2024structural" role="doc-biblioref">[15]</a></span></span>, for example by plotting the SI divergence. In the mid-frequency range the location of the source becomes apparent, displaying omni-directional radiation. Similarly, at high frequencies we see this clear omni-directional behaviour, whilst the SI field begins to deteriorate more rapidly into a diffuse-like behaviour. This is an expected result given the reduced wavelength and increased field complexity at high frequencies.</p>
-<div id="29211b1f" class="cell" data-execution_count="18">
+<div id="9766ff6f" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Compute SI for dual shaker config.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define dense test grid:</span></span>
@@ -3796,7 +3796,7 @@ Figure&nbsp;26: GP-SI fields at selected frequencies (480, 2070 and 4800 Hz) for
 <p>As before, in the low frequency range little evidence of an attached source is observed, with the SI field dominated by modal behaviour. In the mid-high frequency range the source location becomes apparent, and moreover it displays clear dipole trends, as expected. Again, we see that the high frequency SI field transitions into diffuse-like behaviour more rapidly than the mid-frequencies.</p>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dualShaker_realGP_f012-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/dualShaker_realGP_f012.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/dualShaker_realGP_f012.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dualShaker_realGP_f012-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;27: GP reconstruction of real velocity field for dual shaker at each selected frequency: 480 (left), 2070 (middle) and 4800 (right) Hz. GP reconstruction is made over a denser <span class="math inline">\(100\times 100\)</span> grid.
@@ -3864,7 +3864,7 @@ Figure&nbsp;29: Spatially averaged velocity for beam driven plate configuration.
 </figcaption>
 </figure>
 </div>
-<div id="c6203707" class="cell" data-execution_count="19">
+<div id="3beab854" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Compute SI for beam config.</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"Data/beamData.pkl"</span>, <span class="st">"rb"</span>) <span class="im">as</span> f:</span>
@@ -4087,7 +4087,7 @@ Figure&nbsp;29: Spatially averaged velocity for beam driven plate configuration.
 <p>Shown in <a href="#fig-singleShaker_realGP_f012" class="quarto-xref">Figure&nbsp;25</a> are the GP reconstuctions of the measured velocity fields (not shown for brevity), and in <a href="#fig-beamSI" class="quarto-xref">Figure&nbsp;31</a> the corresponding SI estimates. As expected, at the lowest chosen frequency little evidence of the attached beam is observed. At the mid-frequency, the attachment points of each foot can be seen, with the SI field showing omni-directional radiation at each. Inspecting the corresponding GP reconstruction we indeed see that the two feet of the beam act as point-like sources, though acting in anti-phase. Considering the high frequency case, we now see perhaps the most interesting SI estimate. Firstly, it appears that only the right connection is inputting energy, and that this is somewhat dipole in nature. This suggests that at this particular frequency, the connection is undergoing a dominant rotation. Secondly, we see a shadowing effect from the left connection on the intensity radiated by the right connection. It is likely that at this frequency, the left connection aligns with a beam anti-node and so is largely stationary, and thus acts simply as a scattering object.</p>
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-beam_realGP_f012-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe class="responsive-scene" style="--scene-width: 100%;" src="Figures/html_scenes/beam_realGP_f012.html"></iframe>
+<iframe class="responsive-scene" loading="lazy" style="--scene-width: 100%;" src="Figures/html_scenes/beam_realGP_f012.html"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-beam_realGP_f012-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;30: GP reconstruction of real velocity field for beam driven plate at each selected frequency: 830 (left), 1950 (middle) and 5050 (right) Hz. GP reconstruction is made over a denser <span class="math inline">\(100\times 100\)</span> grid.
@@ -4240,7 +4240,62 @@ Table&nbsp;2: Indicative computational times (in seconds) for the GP-based estim
 </section>
 
 <section id="references" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> References</h1>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const MAX_ACTIVE_SCENES = 6; // Safely below the 8-16 browser WebGL limit
+  const activeIframes = [];
 
+  // 1. Capture existing src attributes into data-src and clear them immediately
+  const iframes = document.querySelectorAll("iframe.responsive-scene");
+  iframes.forEach(iframe => {
+    const originalSrc = iframe.getAttribute("src");
+    if (originalSrc) {
+      iframe.dataset.src = originalSrc;
+      iframe.removeAttribute("src");
+      iframe.removeAttribute("loading"); // Let IntersectionObserver control loading
+    }
+  });
+
+  function loadIframe(iframe) {
+    if (iframe.getAttribute("src")) return; // Already loaded
+
+    // If at capacity, unload the oldest active scene to free its WebGL context
+    if (activeIframes.length >= MAX_ACTIVE_SCENES) {
+      const oldest = activeIframes.shift();
+      unloadIframe(oldest);
+    }
+
+    iframe.setAttribute("src", iframe.dataset.src);
+    activeIframes.push(iframe);
+  }
+
+  function unloadIframe(iframe) {
+    if (!iframe.getAttribute("src")) return;
+    iframe.removeAttribute("src");
+    
+    const index = activeIframes.indexOf(iframe);
+    if (index > -1) {
+      activeIframes.splice(index, 1);
+    }
+  }
+
+  // 2. Load when scrolled near viewport, unload when scrolled away
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        loadIframe(entry.target);
+      } else {
+        unloadIframe(entry.target);
+      }
+    });
+  }, {
+    rootMargin: "150px 0px" // Pre-loads 150px before entering screen
+  });
+
+  iframes.forEach(iframe => observer.observe(iframe));
+});
+</script>
 
 
 
@@ -4382,7 +4437,7 @@ Figure&nbsp;36: Comparison of Finite Difference (FD) and Gaussian Process (GP) S
 </figure>
 </div>
 <p>Overall, the toy example presented above illustrates the improved robustness of the proposed GP-SI approach compared to a conventional FD-based SI estimation, particularly in the presence of noise and for sparse measurement data.</p>
-</div></section><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">6 References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+</div></section><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-meggitt2025experimental" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[1] </div><div class="csl-right-inline">J. W. R. Meggitt and A. T. Moorhouse, <em>Experimental vibro-acoustics: In situ and blocked force methods for component-based simulation and virtual prototyping</em>. CRC Press, 2025.</div>
 </div>
@@ -4524,7 +4579,7 @@ Figure&nbsp;36: Comparison of Finite Difference (FD) and Gaussian Process (GP) S
   journal = {Journal of Structural Dynamics},
   volume = {?},
   pages = {? -\,?},
-  date = {2026-11-16},
+  date = {2026-11-18},
   doi = {...},
   langid = {en},
   abstract = {Structural intensity (SI) is a vectorial quantity that
