@@ -247,6 +247,12 @@ window.Quarto = {
  <span class="menu-text">An output-only interface completeness metric based on generalized transmissibility</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../research/GP SI/GP_SI.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A probabilistic estimation of structural intensity in thin-plates using Gaussian process regression</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -678,7 +684,7 @@ Table&nbsp;1: Material properties (Young’s modulus <span class="math inline">\
 </div>
 </figure>
 </div>
-<div id="729852a3" class="cell" data-execution_count="1">
+<div id="bd8df7f9" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code: Set up some function definitions</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># %% Load packages</span></span>
@@ -885,7 +891,7 @@ Table&nbsp;1: Material properties (Young’s modulus <span class="math inline">\
 <span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Yc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="10d91032" class="cell" data-execution_count="2">
+<div id="768cedda" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code: Compute substructure admittance matrices</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># %% Compute FRFs</span></span>
@@ -942,7 +948,7 @@ Table&nbsp;1: Material properties (Young’s modulus <span class="math inline">\
         &amp; \mathbf{Y}_B
     \end{array}\right] \quad \mbox{with} \quad \mathbf{T}_{J11} = \mathbf{T}_{J1} \mathbf{T}_{J1} \quad \mbox{or} \quad \mathbf{T}_{J121} = \mathbf{T}_{J1}\mathbf{T}_{J2}\mathbf{T}_{J1}.
 \]</span></p>
-<div id="f547ce60" class="cell" data-execution_count="3">
+<div id="5ca8b134" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code: Perform substructuring</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pre-allocate arrays</span></span>
@@ -1140,7 +1146,7 @@ Table&nbsp;1: Material properties (Young’s modulus <span class="math inline">\
 <div id="fig-numsimt" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-numsimt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="frf_tmm_substruct_files/figure-html/fig-numsimt-output-1.png" width="947" height="757" class="figure-img">
+<img src="frf_tmm_substruct_files/figure-html/fig-numsimt-output-1.png" width="949" height="758" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-numsimt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Transfer matrix for coupled beam junctions: <span class="math inline">\(J1\)</span> (blue), <span class="math inline">\(J11\)</span> (orange), and <em>J121</em> (green).
@@ -1167,7 +1173,7 @@ Figure&nbsp;3: Transfer matrix for coupled beam junctions: <span class="math inl
 <div id="fig-numsimyc" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-numsimyc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="frf_tmm_substruct_files/figure-html/fig-numsimyc-output-1.png" width="826" height="357" class="figure-img">
+<img src="frf_tmm_substruct_files/figure-html/fig-numsimyc-output-1.png" width="825" height="359" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-numsimyc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: Coupled mobility of <em>A-J1-J1-B</em> (orange) and <em>A-J1-J2-J1-B</em> (green) assemblies compared against standard dual formulation.

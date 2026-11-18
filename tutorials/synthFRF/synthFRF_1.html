@@ -418,7 +418,7 @@ Figure&nbsp;1: Numerical mass-spring assembly used for FRF synthesis example.
 </figure>
 </div>
 <p>We begin by defining the mass and stiffness matrices <span class="math inline">\(\mathbf{M}\)</span> and <span class="math inline">\(\mathbf{K}\)</span> for the system in <a href="#fig-massSpring_coupled" class="quarto-xref">Figure&nbsp;1</a>.</p>
-<div id="cd1f0a6a" class="cell" data-execution_count="1">
+<div id="935eae4a" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -527,7 +527,7 @@ Stiffness matrix of assembly (m/N):
 <div id="fig-checkdiag1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-checkdiag1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="synthFRF_1_files/figure-html/fig-checkdiag1-output-2.png" width="781" height="283" class="figure-img">
+<img src="synthFRF_1_files/figure-html/fig-checkdiag1-output-2.png" width="781" height="284" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-checkdiag1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Plots of modal mass, stiffness and prop. damping matrices. Off-diagonals are of the order of machine precision.
@@ -563,7 +563,7 @@ Figure&nbsp;2: Plots of modal mass, stiffness and prop. damping matrices. Off-di
 <div id="fig-propdampfrf" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-propdampfrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="synthFRF_1_files/figure-html/fig-propdampfrf-output-1.png" width="599" height="429" class="figure-img">
+<img src="synthFRF_1_files/figure-html/fig-propdampfrf-output-1.png" width="600" height="431" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-propdampfrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Displacement FRF obtained by modal summation with proportional damping and directly by matrix inversion.
@@ -594,7 +594,7 @@ Figure&nbsp;3: Displacement FRF obtained by modal summation with proportional da
 <div id="fig-propdampmodeshapes" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-propdampmodeshapes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="synthFRF_1_files/figure-html/fig-propdampmodeshapes-output-1.png" width="606" height="429" class="figure-img">
+<img src="synthFRF_1_files/figure-html/fig-propdampmodeshapes-output-1.png" width="607" height="431" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-propdampmodeshapes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: Mode shape visualisation for mass spring system in <a href="#fig-massSpring_coupled" class="quarto-xref">Figure&nbsp;1</a>. The x-axis denotes the DoF index, whist y-axis indicates the mode number. The arrows show the relative motion of the masses.
@@ -639,7 +639,7 @@ Figure&nbsp;4: Mode shape visualisation for mass spring system in <a href="#fig-
 <div id="fig-checkdiag2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-checkdiag2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="synthFRF_1_files/figure-html/fig-checkdiag2-output-1.png" width="781" height="283" class="figure-img">
+<img src="synthFRF_1_files/figure-html/fig-checkdiag2-output-1.png" width="781" height="284" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-checkdiag2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: Plots of modal mass, stiffness and non-prop. damping matrices. Off-diagonal mass and stiffness terms the same as before. The off-diagonal damping terms are no longer close to zero.
@@ -677,7 +677,7 @@ Figure&nbsp;5: Plots of modal mass, stiffness and non-prop. damping matrices. Of
 <div id="fig-nonpropdampfrf" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-nonpropdampfrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="synthFRF_1_files/figure-html/fig-nonpropdampfrf-output-1.png" width="599" height="429" class="figure-img">
+<img src="synthFRF_1_files/figure-html/fig-nonpropdampfrf-output-1.png" width="600" height="431" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nonpropdampfrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: Displacement FRF obtained by modal summation with non-proportional damping and directly by matrix inversion.
@@ -724,7 +724,7 @@ Figure&nbsp;6: Displacement FRF obtained by modal summation with non-proportiona
 <div id="fig-structdampfrf" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-structdampfrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="synthFRF_1_files/figure-html/fig-structdampfrf-output-1.png" width="599" height="429" class="figure-img">
+<img src="synthFRF_1_files/figure-html/fig-structdampfrf-output-1.png" width="600" height="431" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-structdampfrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: Displacement FRF obtained by modal summation with structural damping and directly by matrix inversion.
@@ -823,7 +823,7 @@ k_e = \frac{EI}{L^3}\left[\begin{array}{cccc}
 <div id="fig-beammk" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-beammk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="synthFRF_1_files/figure-html/fig-beammk-output-1.png" width="789" height="403" class="figure-img">
+<img src="synthFRF_1_files/figure-html/fig-beammk-output-1.png" width="790" height="404" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-beammk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;9: Structure of the global mass and stiffness matrices for a beam. Both matrices are sparse since only neighbouring elements are coupled to one another.
@@ -837,7 +837,7 @@ Figure&nbsp;9: Structure of the global mass and stiffness matrices for a beam. B
 <section id="frf-functions" class="level3">
 <h3 class="anchored" data-anchor-id="frf-functions">FRF functions</h3>
 <p>Now that we have a means of building its mass and stiffness matrices, we are able to compute the beams FRF matrix. In the code below we define two FRF functions; one using the direct matrix inversion method, and the other a modal summation.</p>
-<div id="21147617" class="cell" data-execution_count="9">
+<div id="270d09c1" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> directFRF(M,K,C,f):</span>
@@ -889,7 +889,7 @@ Max resonant frequency: 367621</code></pre>
 <div id="fig-modalcount" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-modalcount-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="synthFRF_1_files/figure-html/fig-modalcount-output-2.png" width="591" height="429" class="figure-img">
+<img src="synthFRF_1_files/figure-html/fig-modalcount-output-2.png" width="592" height="431" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-modalcount-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;10: Relation betwee the modal number and corresponding frequency for the finite element beam.
@@ -919,7 +919,7 @@ Figure&nbsp;10: Relation betwee the modal number and corresponding frequency for
 <div id="fig-propfrf" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-propfrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="synthFRF_1_files/figure-html/fig-propfrf-output-1.png" width="661" height="470" class="figure-img">
+<img src="synthFRF_1_files/figure-html/fig-propfrf-output-1.png" width="662" height="470" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-propfrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;11: Translational (left) and rotational (right) point FRFs at the end of the clamped beam obtained using direct and modal summation approaches with proportional damping.
@@ -959,7 +959,7 @@ Figure&nbsp;11: Translational (left) and rotational (right) point FRFs at the en
 <div id="fig-structfrf" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-structfrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="synthFRF_1_files/figure-html/fig-structfrf-output-1.png" width="661" height="470" class="figure-img">
+<img src="synthFRF_1_files/figure-html/fig-structfrf-output-1.png" width="662" height="470" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-structfrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;12: Translational (left) and rotational (right) point FRFs at the end of the clamped beam obtained using direct and modal summation approaches with structural damping.
@@ -1002,7 +1002,7 @@ Figure&nbsp;12: Translational (left) and rotational (right) point FRFs at the en
 <div id="fig-truncfrf" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-truncfrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="synthFRF_1_files/figure-html/fig-truncfrf-output-1.png" width="661" height="470" class="figure-img">
+<img src="synthFRF_1_files/figure-html/fig-truncfrf-output-1.png" width="662" height="470" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-truncfrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;13: Effect of modal truncation (7, 14 and 28 modes) on the estimation of translational (left) and rotational (right) FRFs.
@@ -1065,7 +1065,7 @@ Figure&nbsp;13: Effect of modal truncation (7, 14 and 28 modes) on the estimatio
 <div id="fig-truncfrf2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-truncfrf2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="synthFRF_1_files/figure-html/fig-truncfrf2-output-1.png" width="662" height="468" class="figure-img">
+<img src="synthFRF_1_files/figure-html/fig-truncfrf2-output-1.png" width="664" height="469" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-truncfrf2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;14: Effect of modal truncation (7, 14 and 28 modes) on the estimation of translational (left) and rotational (right) FRFs.
@@ -1097,7 +1097,7 @@ Figure&nbsp;14: Effect of modal truncation (7, 14 and 28 modes) on the estimatio
 <div id="fig-beammodes" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-beammodes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="synthFRF_1_files/figure-html/fig-beammodes-output-1.png" width="585" height="429" class="figure-img">
+<img src="synthFRF_1_files/figure-html/fig-beammodes-output-1.png" width="586" height="431" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-beammodes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;15: Illustration of the first 5 modes for the clamped FE beam.

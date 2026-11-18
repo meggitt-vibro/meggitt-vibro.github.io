@@ -1,0 +1,33 @@
+/* .center {
+        text-align: center
+      } */
+.center {
+  margin: auto;
+  width: 50%;
+  border: 3px solid green;
+  padding: 10px;
+}
+/* .center {
+        align-items: center;
+      } */
+/* img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 40%;
+} */
+/* Ensure Quarto's figure wrapper spans the full main column */
+.quarto-figure,
+figure.quarto-float {
+  width: 100%;
+}
+
+/* Base responsive styling for all HTML scenes */
+.responsive-scene {
+  width: var(--scene-width, 100%); /* Uses --scene-width if provided, otherwise defaults to 100% */
+  aspect-ratio: 8 / 3;
+  border: none;
+  display: block;
+  margin: 0 auto;
+}
+
