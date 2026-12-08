@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-05-18">
+<meta name="dcterms.date" content="2026-12-08">
 <meta name="keywords" content="Transfer path analysis, Uncertainty propagaton, Unscented transform">
 
 <title>Unscented-TPA: a general uncertainty framework for transfer path analysis and substructuring – Joshua Meggitt</title>
@@ -90,6 +90,8 @@ div.csl-indent {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
+<link href="../../research/GP SI/GP_SI.html" rel="next">
+<link href="../../research/TICC/TICC.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
@@ -160,7 +162,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -194,7 +196,7 @@ window.Quarto = {
 <span class="menu-text">Tutorials</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../research/summary.html"> 
+    <a class="nav-link active" href="../../research/summary.html" aria-current="page"> 
 <span class="menu-text">Research</span></a>
   </li>  
 </ul>
@@ -203,10 +205,63 @@ window.Quarto = {
 </div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../research/UTPA/UTPA.html">Unscented-TPA: a general uncertainty framework for transfer path analysis and substructuring</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../research/summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><strong>Summary of research</strong></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../research/frf_tmm_substruct/frf_tmm_substruct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A mixed admittance/transfer matrix substructuring approach</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../research/GRVP/Main.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Improved force identification using a global-residual interface representation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../research/TICC/TICC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">An output-only interface completeness metric based on generalized transmissibility</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../research/UTPA/UTPA.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Unscented-TPA: a general uncertainty framework for transfer path analysis and substructuring</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../research/GP SI/GP_SI.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A probabilistic estimation of structural intensity in thin-plates using Gaussian process regression</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
@@ -242,7 +297,7 @@ window.Quarto = {
   <li><a href="#number-of-impacts" id="toc-number-of-impacts" class="nav-link" data-scroll-target="#number-of-impacts"><span class="header-section-number">4.2.3</span> Number of impacts</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#sec-Exp" id="toc-sec-Exp" class="nav-link" data-scroll-target="#sec-Exp"><span class="header-section-number">5</span> Experimental validation</a></li>
+  <li><a href="#sec-Exp" id="toc-sec-Exp" class="nav-link" data-scroll-target="#sec-Exp"><span class="header-section-number">5</span> Experimental study</a></li>
   <li><a href="#sec-Conc" id="toc-sec-Conc" class="nav-link" data-scroll-target="#sec-Conc"><span class="header-section-number">6</span> Conclusions</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">7</span> References</a></li>
   </ul>
@@ -293,7 +348,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">May 18, 2026</p>
+      <p class="date">December 8, 2026</p>
     </div>
   </div>
   
@@ -304,6 +359,7 @@ window.Quarto = {
   <div class="abstract">
     <div class="block-title">Abstract</div>
     <p>As an experimental methodology, Transfer Path Analysis (TPA) is subject to uncertainty arising from various measurement inaccuracies and model assumptions. It is important that these uncertainties are quantified so that some measure of reliability can be prescribed to the results of a TPA campaign. Previous research has focused on first order methods, such as the Law of Propagation of Uncertainty (LPU), which are known to be limited to small uncertainties. Inspired by its application within the control literature, in the present paper we introduce the Unscented Transform (UT) as a means of treating uncertainty within the context of TPA. The UT provides a black-box tool for propagating uncertainty, and does so with a) improved accuracy over conventional linear approaches, and b) minimal additional computational cost. Furthermore, the UT is a derivative-free method, meaning it can readily be applied to more general TPA problems that have yet to be dealt with by the LPU, for example regularised inverse solutions. Through a series of numerical and experimental examples we illustrate the proposed <em>Unscented-TPA</em> approach and compare its results against LPU and Monte-Carlo methods. Results show that U-TPA outperforms LPU in all cases, specially for mid-level uncertainty.</p>
+    <p><em>Note: An extended version of this work <a href="https://doi.org/10.1016/j.ymssp.2026.115281">is available here.</a></em></p>
   </div>
 </div>
 
@@ -549,7 +605,7 @@ M\left(\mu_{\mathbf{\vec{Y}}_C}\right) \qquad \Sigma_{\mathbf{y}} = \Sigma_{\vec
 <div id="fig-sigmaPoints" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sigmaPoints-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="Figures/SigmaPoints.png" class="img-fluid figure-img" style="width:80.0%">
+<img src="Figures/SigmaPoints.png" class="img-fluid figure-img" style="width:50.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sigmaPoints-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Example of sigma points approximation for a <span class="math inline">\(N=2\)</span> dimensional normal distribution.
@@ -629,7 +685,7 @@ Figure&nbsp;2: Mass-spring system used in numerical example.
 </figcaption>
 </figure>
 </div>
-<div id="6aa5a23d" class="cell" data-execution_count="1">
+<div id="7790fb50" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code summary: Import libraries and define functions</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -809,7 +865,7 @@ Figure&nbsp;2: Mass-spring system used in numerical example.
 <span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> μΜ, CI, X, F</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="709d71d7" class="cell" data-execution_count="2">
+<div id="bc65c5bb" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code summary: Define UT class for U-TPA estimates</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> UT:</span>
@@ -992,7 +1048,7 @@ Table&nbsp;1: Mass, stiffness and damping values used in numerical example. Stru
 </div>
 </figure>
 </div>
-<div id="e53f5659" class="cell" data-execution_count="3">
+<div id="6b97eeea" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code summary: Define system matrices and compute FRFs</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Nf <span class="op">=</span> <span class="dv">200</span> <span class="co"># Number of frequency points</span></span>
@@ -1105,7 +1161,7 @@ Table&nbsp;1: Mass, stiffness and damping values used in numerical example. Stru
         &amp; &amp; &amp; &amp; &amp; \sigma_{c_3}
         \end{array}\right].
 \tag{14}\]</span></span> In the examples presented, we set <span class="math inline">\(\sigma_{k_1}=\sigma_{k_2}=\sigma_{k_3}= \sigma_{k}\)</span> and <span class="math inline">\(\sigma_{c_1}=\sigma_{c_2}=\sigma_{c_3}=\sigma_{c}\)</span> and consider two scenarios chosen to illustrate: a) low level uncertainty where LPU and UT are in agreement with MC (<span class="math inline">\(\sigma_k = 2\times 10^1\)</span>, <span class="math inline">\(\sigma_c = 2\times 10^{-1}\)</span>) and b) mid level uncertainty where UT out performs the LPU (<span class="math inline">\(\sigma_k = 2\times 10^2\)</span>, <span class="math inline">\(\sigma_c = 2\times 10^0\)</span>). It is noted that for the mid level uncertainty, it is possible that some MC samples yield negative stiffness or damping. Though non-physical, this is not considered an issue here, as we are simply assessing the analytical validity of the LPU and UT compared to MC.</p>
-<div id="b0bfa29b" class="cell" data-execution_count="4">
+<div id="5345d7ce" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code summary: Define mean and covariance for joint parameters</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> <span class="dv">3</span> <span class="co"># Number of joints</span></span>
@@ -1124,7 +1180,7 @@ Table&nbsp;1: Mass, stiffness and damping values used in numerical example. Stru
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>ΣD <span class="op">=</span> np.diag(σ)<span class="op">@</span>R<span class="op">@</span>np.diag(σ)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="421f66d2" class="cell" data-execution_count="5">
+<div id="2fccd908" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code summary: Run U-TPA</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> UT_funcDSS(Z, <span class="va">self</span>): <span class="co"># Function for blocked force solution </span></span>
@@ -1156,7 +1212,7 @@ Table&nbsp;1: Mass, stiffness and damping values used in numerical example. Stru
 <span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>μyUT2, ΣyUT2, yUT2 <span class="op">=</span> UT2.returnAll()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="e09e5677" class="cell" data-execution_count="6">
+<div id="210c90eb" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code summary: Run LPU</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> np.zeros((Nf, Y.shape[<span class="dv">1</span>]<span class="op">*</span>Y.shape[<span class="dv">1</span>], m<span class="op">**</span><span class="dv">2</span>), dtype<span class="op">=</span><span class="bu">complex</span>)</span>
@@ -1187,7 +1243,7 @@ Table&nbsp;1: Mass, stiffness and damping values used in numerical example. Stru
 <span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    μYLinR[fi, :] <span class="op">=</span> comp2RealV(np.reshape(Yc[fi,:,:],(Yc.shape[<span class="dv">1</span>]<span class="op">**</span><span class="dv">2</span>,),<span class="st">'F'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="ac0806ce" class="cell" data-execution_count="7">
+<div id="203a875e" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code summary: Run MC</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> MC_funcDSS(Z, args): <span class="co"># Function for MC blocked force solution </span></span>
@@ -1225,7 +1281,7 @@ Table&nbsp;1: Mass, stiffness and damping values used in numerical example. Stru
 <span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>    ΣMagfBlk[fi, :, :] <span class="op">=</span> np.cov(YDSSmag[fi,:,:], rowvar<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="e3ac180a" class="cell" data-execution_count="8">
+<div id="5ae2bd24" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code summary: Compute confidence intervals</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>α <span class="op">=</span> <span class="fl">0.01</span> <span class="co"># Condifence level</span></span>
@@ -1248,7 +1304,7 @@ Table&nbsp;1: Mass, stiffness and damping values used in numerical example. Stru
 <span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    μLin[:,fi], CI_Lin[:, fi] <span class="op">=</span> magCI(μYLinR[fi,<span class="dv">20</span>:<span class="dv">22</span>],linΣY[fi, <span class="dv">20</span>:<span class="dv">22</span>, <span class="dv">20</span>:<span class="dv">22</span>], α, <span class="dv">5000</span>)[<span class="dv">0</span>:<span class="dv">2</span>] <span class="co"># CI for UT covariance</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fcd31861" class="cell" data-execution_count="9">
+<div id="f5a57979" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code summary: Generate plots</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">###### Plot 1 ########</span></span>
@@ -1438,7 +1494,7 @@ Figure&nbsp;3: Uncertain joint dyanmics obtained for MC and UT propagation. The 
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Note that to reproduce the results below shown you will need to run the code blocks above with different values for the variable <code>σLevel</code> (0.1 for low level and 1 for mid level)and switch between the the two frequencies of interest (i.e.&nbsp;30 and 58 Hz).</p>
+<p>Note that to reproduce the results below shown you will need to run the code blocks above with different values for the variable <code>σLevel</code> (0.1 for low level and 1 for mid level) and switch between the the two frequencies of interest (i.e.&nbsp;30 and 58 Hz).</p>
 </div>
 </div>
 </div>
@@ -1521,7 +1577,7 @@ Figure&nbsp;7: Uncertainty in the FRF magnitude for low (left) and mid (right) l
 <h3 data-number="4.1.2" class="anchored" data-anchor-id="force-identification---measurement-uncertainty"><span class="header-section-number">4.1.2</span> Force identification - measurement uncertainty</h3>
 <p>In this example we consider the inverse identification of blocked forces at the separating interface. The coupled FRF <span class="math inline">\(\mathbf{Y}_C\)</span> and operational response <span class="math inline">\(\mathbf{v}\)</span> are both considered random variables. As before, these are modelled by a multi-dimensional normal distribution with mean and covariance. The assembly’s operational response <span class="math inline">\(\mathbf{v}\)</span> is simulated by applying a set of external forces to source masses 1-3, <span class="math inline">\(f_1 = 1\)</span>, <span class="math inline">\(f_2 = 0.3\)</span> and <span class="math inline">\(f_3 = -0.7\)</span>. The input covariance matrix is built by first generating a random correlation matrix, before setting to zero the coefficients relating FRFs of different columns. In practice, FRFs are measured column by column, and so the FRFs from different columns are generally uncorrelated, as discussed in <a href="#sec-SVD" class="quarto-xref">Section&nbsp;3.4</a>. For similar reasons, the correlation between <span class="math inline">\(\mathbf{Y}_C\)</span> and <span class="math inline">\(\mathbf{v}\)</span> is also set to zero.</p>
 <p>To more clearly illustrate the influence of function non-linearity on the LPU and UT, we consider the response uncertainty (<span class="math inline">\(\Sigma_\mathbf{v}\)</span>) and the FRF uncertainty (<span class="math inline">\(\Sigma_\mathbf{Y}\)</span>) separately. To do so, when considering <span class="math inline">\(\Sigma_\mathbf{v}\)</span>, we simply set <span class="math inline">\(\Sigma_\mathbf{Y}\)</span> close to zero such that its contribution is negligible compared to <span class="math inline">\(\Sigma_\mathbf{v}\)</span>. Similarly, when considering <span class="math inline">\(\Sigma_\mathbf{Y}\)</span>, we simply set <span class="math inline">\(\Sigma_\mathbf{v}\)</span> close to zero.</p>
-<div id="b30f515a" class="cell" data-execution_count="10">
+<div id="b5349f1a" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code summary: Compute rigidly coupled mobility and response to internal forcing</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">2</span>)</span>
@@ -1537,7 +1593,7 @@ Figure&nbsp;7: Uncertainty in the FRF magnitude for low (left) and mid (right) l
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>fBlk <span class="op">=</span> np.einsum(<span class="st">'ijk,ik-&gt;ij'</span>,np.linalg.inv(Yc[:,<span class="dv">2</span>:<span class="dv">5</span>,<span class="dv">2</span>:<span class="dv">5</span>]),v[:,<span class="dv">2</span>:<span class="dv">5</span>]) <span class="co"># Compute true blocked force </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="d8cf6bb1" class="cell" data-execution_count="11">
+<div id="00affe54" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code summary: Generate random FRF and operational responses</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> <span class="dv">3</span> <span class="co"># Number of responses</span></span>
@@ -1600,7 +1656,7 @@ Figure&nbsp;7: Uncertainty in the FRF magnitude for low (left) and mid (right) l
 <span id="cb11-58"><a href="#cb11-58" aria-hidden="true" tabindex="-1"></a>    Σv[fi,:,:] <span class="op">=</span> np.cov(v_Rmeas[fi,:,:], rowvar<span class="op">=</span><span class="va">False</span>) <span class="co"># Estimate frequency dependent covariance matrix from measurements</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="c7721b52" class="cell" data-execution_count="12">
+<div id="87adc627" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code summary: Run U-TPA</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> UT_BlkF_Y(Y, <span class="va">self</span>): <span class="co"># Function for blocked force solution </span></span>
@@ -1643,7 +1699,7 @@ Figure&nbsp;7: Uncertainty in the FRF magnitude for low (left) and mid (right) l
 <span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>μyUT2_v, ΣyUT2_v, yUT2_v <span class="op">=</span> UT2_v.returnAll()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="c0af9074" class="cell" data-execution_count="13">
+<div id="aa07faa9" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code summary: Run LPU</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>JY <span class="op">=</span> np.zeros((Nf, m, m<span class="op">**</span><span class="dv">2</span>), dtype<span class="op">=</span><span class="bu">complex</span>) <span class="co"># Allocate space for FRF Jacobian</span></span>
@@ -1670,7 +1726,7 @@ Figure&nbsp;7: Uncertainty in the FRF magnitude for low (left) and mid (right) l
 <span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    linΣf_v[fi, :,:] <span class="op">=</span> Jvr[fi,:,:]<span class="op">@</span>Σv[fi,:,:]<span class="op">@</span>Jvr[fi,:,:].T <span class="co"># Compute linearised force covariance</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="3ef3ce53" class="cell" data-execution_count="14">
+<div id="3f7a1033" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code summary: Run MC</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> BlkF_Y(Y, args): <span class="co"># Function for blocked force solution </span></span>
@@ -1735,7 +1791,7 @@ Figure&nbsp;7: Uncertainty in the FRF magnitude for low (left) and mid (right) l
 <span id="cb14-60"><a href="#cb14-60" aria-hidden="true" tabindex="-1"></a>    ΣMagfBlk_v[fi, :, :] <span class="op">=</span> np.cov(fBlkMag_store_v[fi, :, :], rowvar<span class="op">=</span><span class="va">False</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="76409f82" class="cell" data-execution_count="15">
+<div id="b79fc0c2" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code summary: Compute condifence intervals</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>α <span class="op">=</span> <span class="fl">0.01</span> <span class="co"># Condifence level</span></span>
@@ -1781,7 +1837,7 @@ Figure&nbsp;7: Uncertainty in the FRF magnitude for low (left) and mid (right) l
 <span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>    μLin_v[:,fi], CI_Lin_v[:, fi] <span class="op">=</span> magCI(μfLinR[fi,<span class="dv">0</span>:<span class="dv">2</span>],linΣf_v[fi, <span class="dv">0</span>:<span class="dv">2</span>, <span class="dv">0</span>:<span class="dv">2</span>], α, <span class="dv">1000</span>)[<span class="dv">0</span>:<span class="dv">2</span>] <span class="co"># CI for UT covariance</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fea54de9" class="cell" data-execution_count="16">
+<div id="059245c7" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Code summary: Generate plots</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>f1 <span class="op">=</span> <span class="fl">27.5</span></span>
@@ -2091,7 +2147,7 @@ Figure&nbsp;15: Uncertainty in the blocked force magnitude for mid (left) and hi
 <h2 data-number="4.2" class="anchored" data-anchor-id="sec-numSimPlate"><span class="header-section-number">4.2</span> Continuous plate system</h2>
 <p>In the previous numerical example a discrete mass-spring system was considered. Given its discrete nature, experimental uncertainty was added in a rather artificial manner, i.e.&nbsp;by specifying directly the underlying FRF and response covariance matrices. In this example, we consider a more realistic continuous plate system, with simulated uncertainty on the FRF excitation locations (replicating inaccurate impact positioning in modal testing).</p>
 <p>A regular <span class="math inline">\(5\times 5\)</span> grid of measurement points are defined over a simply supported plate of dimensions <span class="math inline">\(0.7 {\rm m}\times 1 {\rm m}\times 0.01 {\rm m}\)</span> with density <span class="math inline">\(\rho = 7000\)</span> (kg/m<span class="math inline">\(^3\)</span>), Young’s modulus <span class="math inline">\(E = 2\times 10^9\)</span> (N/m<span class="math inline">\(^2\)</span>) and loss factor <span class="math inline">\(\eta=0.05\)</span> (-). The aim is to reconstruct an externally applied force vector <span class="math inline">\(\mathbf{f} = \left[\begin{array}{ccc}1 + i1 &amp; \cdots &amp; 1 + i1\end{array}\right]^{\rm T}\)</span> based on an (unperturbed) response <span class="math inline">\(\mathbf{v}\)</span> and an uncertain FRF matrix <span class="math inline">\(\mathbf{Y}\)</span>. Uncertain FRFs are obtained from a modal model by sampling from a Gaussian distribution that describes the excitation locations. This excitation distribution is visualised in <a href="#fig-examplePlateSim" class="quarto-xref">Figure&nbsp;16</a>.</p>
-<div id="721fa05c" class="cell" data-execution_count="17">
+<div id="e592f266" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Code summary: Simply supported plate model</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># np.random.seed(4) # Set random seed for reproducibility</span></span>
@@ -2159,7 +2215,7 @@ Figure&nbsp;15: Uncertainty in the blocked force magnitude for mid (left) and hi
 <span id="cb17-63"><a href="#cb17-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Yout <span class="op">+</span> (σr <span class="op">*</span> np.random.randn(Yout.shape[<span class="dv">0</span>],Yout.shape[<span class="dv">1</span>],Yout.shape[<span class="dv">2</span>]) <span class="op">+</span> <span class="ot">1j</span><span class="op">*</span>σi <span class="op">*</span> np.random.randn(Yout.shape[<span class="dv">0</span>],Yout.shape[<span class="dv">1</span>],Yout.shape[<span class="dv">2</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="2f9e4491" class="cell" data-execution_count="18">
+<div id="43f163a3" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Code summary: Generate measurement data and run MC</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>nsim <span class="op">=</span> <span class="dv">10000</span> <span class="co"># Number of MC simulations</span></span>
@@ -2181,7 +2237,7 @@ Figure&nbsp;15: Uncertainty in the blocked force magnitude for mid (left) and hi
 <span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>σn <span class="op">=</span> <span class="dv">0</span>  <span class="co"># Added noise level for the simulation</span></span>
 <span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>pos_r <span class="op">=</span> np.stack((μx, μy))  <span class="co"># Vector of positions</span></span>
-<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>pos_f <span class="op">=</span> np.stack((x, y))  <span class="co"># Simulation positions</span></span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>pos_f <span class="op">=</span> np.stack((μx, μy))  <span class="co"># Simulation positions</span></span>
 <span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a><span class="co"># True FRF using unperturbed positions</span></span>
 <span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>Y_true <span class="op">=</span> simpSupPlateMS([L, W, H], [<span class="dv">7000</span>, <span class="fl">2e9</span>, <span class="fl">0.05</span>], pos_r, pos_f, freq, numM<span class="op">=</span><span class="dv">30</span>, σ<span class="op">=</span><span class="dv">0</span>)</span>
@@ -2226,7 +2282,7 @@ Figure&nbsp;16: Illustration of the excitation distribution and measurement samp
 <section id="svd-reduced-covariance" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="svd-reduced-covariance"><span class="header-section-number">4.2.1</span> SVD-reduced covariance</h3>
 <p>The full FRF matrix considered in this example comprises <span class="math inline">\(2\times 25^2 = 1250\)</span> individual ‘measurements’, treating separately the real and imaginary parts of each FRF. Based on the arguments made in <a href="#sec-SVD" class="quarto-xref">Section&nbsp;3.4</a>, i.e.&nbsp;that the underlying random variables are far fewer in number (<span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> excitation locations), we consider the reconstruction of the FRF covariance matrix using a SVD-based reduction.</p>
-<div id="b4e19e75" class="cell" data-execution_count="19">
+<div id="cbc74e4b" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Code summary: SVD-based covariance estimation</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> np.asarray(Y).T <span class="co"># Data matrix</span></span>
@@ -2298,7 +2354,7 @@ Figure&nbsp;18: Left - Covariance matrix for single column of the FRF matrix, es
 <section id="force-estimates" class="level3" data-number="4.2.2">
 <h3 data-number="4.2.2" class="anchored" data-anchor-id="force-estimates"><span class="header-section-number">4.2.2</span> Force estimates</h3>
 <p>With 1250 individual measurements, a U-TPA based on the conventional UT would require the definition and evaluation of 1250 sigma points. However, based on the SVD reduction described in <a href="#sec-SVD" class="quarto-xref">Section&nbsp;3.4</a> and illustrated above, a reduced U-TPA can be performed with far fewer sigma points. Shown in <a href="#fig-plate_uncerForce" class="quarto-xref">Figure&nbsp;19</a> are the covariance estimates for the external force <span class="math inline">\(f_1\)</span> for two levels of excitation uncertainty (<span class="math inline">\(\sigma=0.001\)</span> and <span class="math inline">\(0.005\)</span>). For both cases, an SVD-reduced U-TPA is performed with just 50 SVs retained. An SVD-reduced LPU is also considered. The results are as expected; for a low level of excitation uncertainty, U-TPA and LPU results are in good agreement whilst for large uncertainty, the U-TPA provides a more robust estimation.</p>
-<div id="7aa3c593" class="cell" data-execution_count="20">
+<div id="da342176" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Code summary: Run U-TPA</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>PCA_red <span class="op">=</span> <span class="dv">50</span> <span class="co"># Number of singular values to retain in the cov SVD</span></span>
@@ -2319,7 +2375,7 @@ Figure&nbsp;18: Left - Covariance matrix for single column of the FRF matrix, es
 <span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>μyUT2_Y, ΣyUT2_Y, yUT2_Y <span class="op">=</span> UT2_Y.returnAll()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="21067650" class="cell" data-execution_count="21">
+<div id="05e0cf11" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>Code summary: Run LPU</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>μΥ <span class="op">=</span> np.mean(np.asarray(Y_mat), axis<span class="op">=</span><span class="dv">0</span>) <span class="co"># Mean of complex FRF matrix</span></span>
@@ -2357,7 +2413,7 @@ Figure&nbsp;19: External force covariance obtained using MC simulation (black) a
 <h3 data-number="4.2.3" class="anchored" data-anchor-id="number-of-impacts"><span class="header-section-number">4.2.3</span> Number of impacts</h3>
 <p>In the above example, the same set of FRF simulations where used for the LPU and U-TPA estimations as for the MC propagation, i.e.&nbsp;10000 repeated `measurements’. The results indicate that given the same input data, U-TPA out performs LPU. However, in practice, the number of repeated measurements will be far fewer; something in the order of 10 would be closer to the upper limit of what is practical. Here, we <em>briefly</em> investigate what influence the number of impacts has on the performance of the MC, LPU and U-TPA methodologies.</p>
 <p>Shown in <a href="#fig-numSim_plate_numMeas" class="quarto-xref">Figure&nbsp;20</a> are a series of covariance estimates for an increasing number of impacts; from left to right, 10, 20, 100 and 200. In each figure we show 5 estimates obtained from independent sets of impacts. For each set we compute the covariance using MC, U-TPA and LPU approaches. Also shown, in grey, is the MC covariance obtained from the full set of 10000 measurements.</p>
-<div id="28b49f90" class="cell" data-execution_count="22">
+<div id="2d97af82" class="cell" data-execution_count="22">
 <details class="code-fold">
 <summary>Code summary: Compare different number of impacts</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>numMeas <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">100</span>, <span class="dv">200</span>] <span class="co"># Number of impacts to simulate</span></span>
@@ -2376,10 +2432,10 @@ Figure&nbsp;19: External force covariance obtained using MC simulation (black) a
 <span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Initialise lists to store results:</span></span>
 <span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>    μ_MC <span class="op">=</span> []</span>
 <span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>    Σ_MC <span class="op">=</span> []</span>
-<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>    ΣLin_PCA <span class="op">=</span> []</span>
-<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>    μfLinR <span class="op">=</span> []</span>
-<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>    ΣyUT0 <span class="op">=</span> []</span>
-<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>    μyUT0 <span class="op">=</span> []</span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>    ΣLin_PCA_imp <span class="op">=</span> []</span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>    μfLinR_imp <span class="op">=</span> []</span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>    ΣyUT0_imp <span class="op">=</span> []</span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>    μyUT0_imp <span class="op">=</span> []</span>
 <span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># PCA_red = m # Number of singular values to retain in the SVD </span></span>
 <span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a></span>
@@ -2398,20 +2454,20 @@ Figure&nbsp;19: External force covariance obtained using MC simulation (black) a
 <span id="cb22-36"><a href="#cb22-36" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-37"><a href="#cb22-37" aria-hidden="true" tabindex="-1"></a>        <span class="co"># LPU results for each set of impacts:</span></span>
 <span id="cb22-38"><a href="#cb22-38" aria-hidden="true" tabindex="-1"></a>        μΥ <span class="op">=</span> np.mean(np.asarray(Y_mat[n<span class="op">*</span>m:n<span class="op">*</span>m<span class="op">+</span>m]), axis<span class="op">=</span><span class="dv">0</span>) <span class="co"># Mean of complex FRF</span></span>
-<span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a>        μfLin <span class="op">=</span> np.linalg.inv(np.squeeze(μΥ))<span class="op">@</span>v <span class="co">#&nbsp;Linearised force estimate based on mean FRF</span></span>
-<span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a>        μfLinR.append(comp2RealV(μfLin[<span class="va">None</span>,:,<span class="dv">0</span>])) <span class="co"># Convert linearised force to real vector</span></span>
+<span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a>        μfLin_imp <span class="op">=</span> np.linalg.inv(np.squeeze(μΥ))<span class="op">@</span>v <span class="co">#&nbsp;Linearised force estimate based on mean FRF</span></span>
+<span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a>        μfLinR_imp.append(comp2RealV(μfLin[<span class="va">None</span>,:,<span class="dv">0</span>])) <span class="co"># Convert linearised force to real vector</span></span>
 <span id="cb22-41"><a href="#cb22-41" aria-hidden="true" tabindex="-1"></a>        JY <span class="op">=</span> np.kron(<span class="op">-</span>(np.linalg.inv(np.squeeze(μΥ))<span class="op">@</span>v).T, np.linalg.inv(μΥ)) <span class="co"># Compute complex Jacobian for FRF</span></span>
 <span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a>        JYr <span class="op">=</span> comp2RealM(JY[:,:,:]) <span class="co"># Convert to real matrix</span></span>
-<span id="cb22-43"><a href="#cb22-43" aria-hidden="true" tabindex="-1"></a>        ΣLin_PCA.append(JYr<span class="op">@</span>ΣY_PCA<span class="op">@</span>JYr.T) <span class="co"># Compute linearised force covariance</span></span>
+<span id="cb22-43"><a href="#cb22-43" aria-hidden="true" tabindex="-1"></a>        ΣLin_PCA_imp.append(JYr<span class="op">@</span>ΣY_PCA<span class="op">@</span>JYr.T) <span class="co"># Compute linearised force covariance</span></span>
 <span id="cb22-44"><a href="#cb22-44" aria-hidden="true" tabindex="-1"></a>        </span>
 <span id="cb22-45"><a href="#cb22-45" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Apply U-TPA for each set of impacts:</span></span>
 <span id="cb22-46"><a href="#cb22-46" aria-hidden="true" tabindex="-1"></a>        N <span class="op">=</span> PCA_red <span class="co"># Control the spread of sigma points - small number increases spread</span></span>
 <span id="cb22-47"><a href="#cb22-47" aria-hidden="true" tabindex="-1"></a>        UT2_Y <span class="op">=</span> UT(UT_BlkF_Y, μYreal[<span class="va">None</span>,:], ΣΥ[<span class="va">None</span>,:,:], func_args<span class="op">=</span>[vr[<span class="va">None</span>,:], <span class="dv">25</span>, <span class="dv">25</span>], α <span class="op">=</span> np.sqrt(<span class="dv">3</span><span class="op">/</span>N), β <span class="op">=</span> <span class="dv">3</span><span class="op">/</span>N<span class="op">-</span><span class="dv">1</span>, κ <span class="op">=</span> <span class="dv">0</span>) </span>
 <span id="cb22-48"><a href="#cb22-48" aria-hidden="true" tabindex="-1"></a>        UT2_Y.setCovRank(PCA_red)</span>
 <span id="cb22-49"><a href="#cb22-49" aria-hidden="true" tabindex="-1"></a>        UT2_Y.sigmaPoints()</span>
-<span id="cb22-50"><a href="#cb22-50" aria-hidden="true" tabindex="-1"></a>        μyUT2_Y, ΣyUT2_Y, yUT2_Y <span class="op">=</span> UT2_Y.returnAll()</span>
-<span id="cb22-51"><a href="#cb22-51" aria-hidden="true" tabindex="-1"></a>        ΣyUT0.append(ΣyUT2_Y)</span>
-<span id="cb22-52"><a href="#cb22-52" aria-hidden="true" tabindex="-1"></a>        μyUT0.append(μyUT2_Y)</span>
+<span id="cb22-50"><a href="#cb22-50" aria-hidden="true" tabindex="-1"></a>        μyUT2_Y_imp, ΣyUT2_Y_imp, yUT2_Y <span class="op">=</span> UT2_Y.returnAll()</span>
+<span id="cb22-51"><a href="#cb22-51" aria-hidden="true" tabindex="-1"></a>        ΣyUT0_imp.append(ΣyUT2_Y_imp)</span>
+<span id="cb22-52"><a href="#cb22-52" aria-hidden="true" tabindex="-1"></a>        μyUT0_imp.append(μyUT2_Y_imp)</span>
 <span id="cb22-53"><a href="#cb22-53" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-54"><a href="#cb22-54" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Generate plot</span></span>
 <span id="cb22-55"><a href="#cb22-55" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> m_ind <span class="op">==</span> <span class="dv">0</span>:</span>
@@ -2425,12 +2481,12 @@ Figure&nbsp;19: External force covariance obtained using MC simulation (black) a
 <span id="cb22-63"><a href="#cb22-63" aria-hidden="true" tabindex="-1"></a>        μplot <span class="op">=</span> μ_MC[n]</span>
 <span id="cb22-64"><a href="#cb22-64" aria-hidden="true" tabindex="-1"></a>        ellLin <span class="op">=</span> confidence_ellipse([μplot[<span class="dv">0</span>], μplot[<span class="dv">1</span>]], Σplot[<span class="dv">0</span>:<span class="dv">2</span>,<span class="dv">0</span>:<span class="dv">2</span>], axes[m_ind], n_std<span class="op">=</span><span class="fl">3.0</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'solid'</span>,label<span class="op">=</span><span class="st">'MC'</span>,linewidth<span class="op">=</span><span class="dv">2</span>)</span>
 <span id="cb22-65"><a href="#cb22-65" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(numSamples):</span>
-<span id="cb22-66"><a href="#cb22-66" aria-hidden="true" tabindex="-1"></a>        Σplot <span class="op">=</span> ΣLin_PCA[n]</span>
-<span id="cb22-67"><a href="#cb22-67" aria-hidden="true" tabindex="-1"></a>        μplot <span class="op">=</span> μfLinR[n]</span>
+<span id="cb22-66"><a href="#cb22-66" aria-hidden="true" tabindex="-1"></a>        Σplot <span class="op">=</span> ΣLin_PCA_imp[n]</span>
+<span id="cb22-67"><a href="#cb22-67" aria-hidden="true" tabindex="-1"></a>        μplot <span class="op">=</span> μfLinR_imp[n]</span>
 <span id="cb22-68"><a href="#cb22-68" aria-hidden="true" tabindex="-1"></a>        ellLin <span class="op">=</span> confidence_ellipse([μplot[<span class="dv">0</span>], μplot[<span class="dv">1</span>]], Σplot[<span class="dv">0</span>:<span class="dv">2</span>,<span class="dv">0</span>:<span class="dv">2</span>], axes[m_ind], n_std<span class="op">=</span><span class="fl">3.0</span>, edgecolor<span class="op">=</span><span class="st">'green'</span>, linestyle<span class="op">=</span><span class="st">'dashed'</span>,label<span class="op">=</span><span class="st">'Lin PCA reduced'</span>,alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
 <span id="cb22-69"><a href="#cb22-69" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(numSamples):</span>
-<span id="cb22-70"><a href="#cb22-70" aria-hidden="true" tabindex="-1"></a>        μplot <span class="op">=</span> μyUT0[n]</span>
-<span id="cb22-71"><a href="#cb22-71" aria-hidden="true" tabindex="-1"></a>        Σplot <span class="op">=</span> ΣyUT0[n]</span>
+<span id="cb22-70"><a href="#cb22-70" aria-hidden="true" tabindex="-1"></a>        μplot <span class="op">=</span> μyUT0_imp[n]</span>
+<span id="cb22-71"><a href="#cb22-71" aria-hidden="true" tabindex="-1"></a>        Σplot <span class="op">=</span> ΣyUT0_imp[n]</span>
 <span id="cb22-72"><a href="#cb22-72" aria-hidden="true" tabindex="-1"></a>        ellUT0 <span class="op">=</span> confidence_ellipse([μplot[<span class="dv">0</span>,<span class="dv">0</span>], μplot[<span class="dv">0</span>,<span class="dv">1</span>]], Σplot[<span class="dv">0</span>,<span class="dv">0</span>:<span class="dv">2</span>,<span class="dv">0</span>:<span class="dv">2</span>], axes[m_ind], n_std<span class="op">=</span><span class="fl">3.0</span>, edgecolor<span class="op">=</span><span class="st">'red'</span>, linestyle<span class="op">=</span><span class="st">'dashed'</span>,label<span class="op">=</span><span class="st">'UT PCA reduced'</span>,alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
 <span id="cb22-73"><a href="#cb22-73" aria-hidden="true" tabindex="-1"></a>    <span class="co"># axes[m_ind].legend()</span></span>
 <span id="cb22-74"><a href="#cb22-74" aria-hidden="true" tabindex="-1"></a>    ellMC <span class="op">=</span> confidence_ellipse([μ<span class="dv">0</span>, μ<span class="dv">1</span>], Σ<span class="dv">0</span><span class="er">1</span>[<span class="dv">0</span>:<span class="dv">2</span>,<span class="dv">0</span>:<span class="dv">2</span>], axes[m_ind], n_std<span class="op">=</span><span class="fl">3.0</span>, edgecolor<span class="op">=</span><span class="st">'gray'</span>, linestyle<span class="op">=</span><span class="st">'solid'</span>,label<span class="op">=</span><span class="st">'MC'</span>,linewidth<span class="op">=</span><span class="dv">4</span>)</span>
@@ -2466,7 +2522,7 @@ Figure&nbsp;20: Effect of number of measurements (impacts) on the LPU, U-TPA and
 </figure>
 </div>
 <p>We see that for all cases, the U-TPA, LPU and MC results tend to agree with one another. This is an expected result as all methods are based on the same input covariance. More importantly, we see that for a small number of measurements, we get large variations in the estimated covariance. This highlights an important limitation <em>common to all</em> uncertainty propagation methods within TPA; to accurately estimate the output covariance, an accurate estimate of the input covariance must first be obtained. Dealing with this issue is beyond the scope of the current work.</p>
-<div id="840cc7d4" class="cell" data-execution_count="23">
+<div id="df26e858" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>Code summary: Generate plots</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co">###### FRF covariance and singular values ######</span></span>
@@ -2571,37 +2627,28 @@ Figure&nbsp;20: Effect of number of measurements (impacts) on the LPU, U-TPA and
 <span id="cb23-100"><a href="#cb23-100" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">'Real part'</span>)</span>
 <span id="cb23-101"><a href="#cb23-101" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">'Imag part'</span>)</span>
 <span id="cb23-102"><a href="#cb23-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-103"><a href="#cb23-103" aria-hidden="true" tabindex="-1"></a>Δx <span class="op">=</span> np.<span class="bu">abs</span>(np.<span class="bu">min</span>(y0) <span class="op">-</span> np.<span class="bu">max</span>(y0))<span class="op">/</span><span class="dv">2</span></span>
-<span id="cb23-104"><a href="#cb23-104" aria-hidden="true" tabindex="-1"></a>Δy <span class="op">=</span> np.<span class="bu">abs</span>(np.<span class="bu">min</span>(y1) <span class="op">-</span> np.<span class="bu">max</span>(y1))<span class="op">/</span><span class="dv">2</span></span>
-<span id="cb23-105"><a href="#cb23-105" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(μfLinR[<span class="dv">0</span>]<span class="op">-</span>Δx,μfLinR[<span class="dv">0</span>]<span class="op">+</span>Δx) </span>
-<span id="cb23-106"><a href="#cb23-106" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(μfLinR[<span class="dv">1</span>]<span class="op">-</span>Δy,μfLinR[<span class="dv">1</span>]<span class="op">+</span>Δy) </span>
-<span id="cb23-107"><a href="#cb23-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-108"><a href="#cb23-108" aria-hidden="true" tabindex="-1"></a>ellMC <span class="op">=</span> confidence_ellipse([μ<span class="dv">0</span>, μ<span class="dv">1</span>], Σ<span class="dv">0</span><span class="er">1</span>[<span class="dv">0</span>:<span class="dv">2</span>,<span class="dv">0</span>:<span class="dv">2</span>], ax, n_std<span class="op">=</span><span class="fl">3.0</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'solid'</span>,label<span class="op">=</span><span class="st">'MC'</span>,linewidth<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb23-109"><a href="#cb23-109" aria-hidden="true" tabindex="-1"></a>ellLin <span class="op">=</span> confidence_ellipse([μfLinR[<span class="dv">0</span>], μfLinR[<span class="dv">1</span>]], ΣLin_PCA[<span class="dv">0</span>:<span class="dv">2</span>,<span class="dv">0</span>:<span class="dv">2</span>], ax, n_std<span class="op">=</span><span class="fl">3.0</span>, edgecolor<span class="op">=</span><span class="st">'green'</span>, linestyle<span class="op">=</span><span class="st">'solid'</span>,label<span class="op">=</span><span class="st">'Lin PCA'</span>)</span>
-<span id="cb23-110"><a href="#cb23-110" aria-hidden="true" tabindex="-1"></a>ellUT0 <span class="op">=</span> confidence_ellipse([μyUT1_Y[<span class="dv">0</span>,<span class="dv">0</span>], μyUT1_Y[<span class="dv">0</span>,<span class="dv">1</span>]], ΣyUT1_Y[<span class="dv">0</span>,<span class="dv">0</span>:<span class="dv">2</span>,<span class="dv">0</span>:<span class="dv">2</span>], ax, n_std<span class="op">=</span><span class="fl">3.0</span>, edgecolor<span class="op">=</span><span class="st">'red'</span>, linestyle<span class="op">=</span><span class="st">'dotted'</span>,label<span class="op">=</span><span class="st">'UT1 PCA'</span>)</span>
-<span id="cb23-111"><a href="#cb23-111" aria-hidden="true" tabindex="-1"></a>ellUT0 <span class="op">=</span> confidence_ellipse([μyUT2_Y[<span class="dv">0</span>,<span class="dv">0</span>], μyUT2_Y[<span class="dv">0</span>,<span class="dv">1</span>]], ΣyUT2_Y[<span class="dv">0</span>,<span class="dv">0</span>:<span class="dv">2</span>,<span class="dv">0</span>:<span class="dv">2</span>], ax, n_std<span class="op">=</span><span class="fl">3.0</span>, edgecolor<span class="op">=</span><span class="st">'red'</span>, linestyle<span class="op">=</span><span class="st">'dashed'</span>,label<span class="op">=</span><span class="st">'UT2 PCA'</span>)</span>
-<span id="cb23-112"><a href="#cb23-112" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
-<span id="cb23-113"><a href="#cb23-113" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.savefig(savePath + 'plate_uncerForceFRFScatter_σ' + str(σ) + '.png',bbox_inches='tight')</span></span>
-<span id="cb23-114"><a href="#cb23-114" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb23-103"><a href="#cb23-103" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(μfLinR.shape)</span>
+<span id="cb23-104"><a href="#cb23-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-105"><a href="#cb23-105" aria-hidden="true" tabindex="-1"></a>Δx <span class="op">=</span> np.<span class="bu">abs</span>(np.<span class="bu">min</span>(y0) <span class="op">-</span> np.<span class="bu">max</span>(y0))<span class="op">/</span><span class="dv">2</span></span>
+<span id="cb23-106"><a href="#cb23-106" aria-hidden="true" tabindex="-1"></a>Δy <span class="op">=</span> np.<span class="bu">abs</span>(np.<span class="bu">min</span>(y1) <span class="op">-</span> np.<span class="bu">max</span>(y1))<span class="op">/</span><span class="dv">2</span></span>
+<span id="cb23-107"><a href="#cb23-107" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(μfLinR[<span class="dv">0</span>]<span class="op">-</span>Δx,μfLinR[<span class="dv">0</span>]<span class="op">+</span>Δx) </span>
+<span id="cb23-108"><a href="#cb23-108" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(μfLinR[<span class="dv">1</span>]<span class="op">-</span>Δy,μfLinR[<span class="dv">1</span>]<span class="op">+</span>Δy) </span>
+<span id="cb23-109"><a href="#cb23-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-110"><a href="#cb23-110" aria-hidden="true" tabindex="-1"></a>ellMC <span class="op">=</span> confidence_ellipse([μ<span class="dv">0</span>, μ<span class="dv">1</span>], Σ<span class="dv">0</span><span class="er">1</span>[<span class="dv">0</span>:<span class="dv">2</span>,<span class="dv">0</span>:<span class="dv">2</span>], ax, n_std<span class="op">=</span><span class="fl">3.0</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'solid'</span>,label<span class="op">=</span><span class="st">'MC'</span>,linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb23-111"><a href="#cb23-111" aria-hidden="true" tabindex="-1"></a>ellLin <span class="op">=</span> confidence_ellipse([μfLinR[<span class="dv">0</span>], μfLinR[<span class="dv">1</span>]], ΣLin_PCA[<span class="dv">0</span>:<span class="dv">2</span>,<span class="dv">0</span>:<span class="dv">2</span>], ax, n_std<span class="op">=</span><span class="fl">3.0</span>, edgecolor<span class="op">=</span><span class="st">'green'</span>, linestyle<span class="op">=</span><span class="st">'solid'</span>,label<span class="op">=</span><span class="st">'Lin PCA'</span>)</span>
+<span id="cb23-112"><a href="#cb23-112" aria-hidden="true" tabindex="-1"></a>ellUT0 <span class="op">=</span> confidence_ellipse([μyUT1_Y[<span class="dv">0</span>,<span class="dv">0</span>], μyUT1_Y[<span class="dv">0</span>,<span class="dv">1</span>]], ΣyUT1_Y[<span class="dv">0</span>,<span class="dv">0</span>:<span class="dv">2</span>,<span class="dv">0</span>:<span class="dv">2</span>], ax, n_std<span class="op">=</span><span class="fl">3.0</span>, edgecolor<span class="op">=</span><span class="st">'red'</span>, linestyle<span class="op">=</span><span class="st">'dotted'</span>,label<span class="op">=</span><span class="st">'UT1 PCA'</span>)</span>
+<span id="cb23-113"><a href="#cb23-113" aria-hidden="true" tabindex="-1"></a>ellUT0 <span class="op">=</span> confidence_ellipse([μyUT2_Y[<span class="dv">0</span>,<span class="dv">0</span>], μyUT2_Y[<span class="dv">0</span>,<span class="dv">1</span>]], ΣyUT2_Y[<span class="dv">0</span>,<span class="dv">0</span>:<span class="dv">2</span>,<span class="dv">0</span>:<span class="dv">2</span>], ax, n_std<span class="op">=</span><span class="fl">3.0</span>, edgecolor<span class="op">=</span><span class="st">'red'</span>, linestyle<span class="op">=</span><span class="st">'dashed'</span>,label<span class="op">=</span><span class="st">'UT2 PCA'</span>)</span>
+<span id="cb23-114"><a href="#cb23-114" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb23-115"><a href="#cb23-115" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.savefig(savePath + 'plate_uncerForceFRFScatter_σ' + str(σ) + '.png',bbox_inches='tight')</span></span>
+<span id="cb23-116"><a href="#cb23-116" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
 </section>
 <section id="sec-Exp" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Experimental validation</h1>
-<p>To be added later.</p>
-<!-- ## Experimental test set-up
-
-## Input uncertainty quantification
-
-### Ensemble estimate of input covariance
-
-### SVD based dimensionality reduction and positive definiteness of $\Sigma_{\mathbf{x}}$
-
-## Validation against Monte-Carlo
-
-## Practical applicability of U=TPA framework -->
+<h1 data-number="5"><span class="header-section-number">5</span> Experimental study</h1>
+<p>For the experimental case study please see the published article. It is open access, and can be <a href="https://doi.org/10.1016/j.ymssp.2026.115281">found here</a>.</p>
 </section>
 <section id="sec-Conc" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Conclusions</h1>
@@ -2717,7 +2764,7 @@ Figure&nbsp;20: Effect of number of measurements (impacts) on the LPU, U-TPA and
   author = {Meggitt, JWR and Forrier, B and Bianciardi, F},
   title = {Unscented-TPA: A General Uncertainty Framework for Transfer
     Path Analysis and Substructuring},
-  journal = {Submitted to MSSP},
+  journal = {Journal of Mechanical Systems and Signal Processing},
   date = {2026},
   langid = {en},
   abstract = {As an experimental methodology, Transfer Path Analysis
@@ -3142,6 +3189,18 @@ Figure&nbsp;20: Effect of number of measurements (impacts) on the LPU, U-TPA and
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../research/TICC/TICC.html" class="pagination-link" aria-label="An output-only interface completeness metric based on generalized transmissibility">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">An output-only interface completeness metric based on generalized transmissibility</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../research/GP SI/GP_SI.html" class="pagination-link" aria-label="A probabilistic estimation of structural intensity in thin-plates using Gaussian process regression">
+        <span class="nav-page-text">A probabilistic estimation of structural intensity in thin-plates using Gaussian process regression</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 
